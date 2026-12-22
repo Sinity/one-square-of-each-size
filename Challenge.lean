@@ -5,8 +5,9 @@ public import Mathlib
 /-!
 # One square of each size: the verified statements
 
-Every statement below is written out in inequalities between coordinates, so no
-definition from the proof has to be trusted. Conventions:
+Every statement below is written out with notions from Mathlib, almost always as
+inequalities between coordinates, so no definition from the proof has to be trusted.
+Conventions:
 
 * A square of side `n` at `(x, y)` contains the unit cell with lower left corner
   `(u, v)` iff `x ≤ u < x + n` and `y ≤ v < y + n`. For real `u`, `v` the same
@@ -17,6 +18,7 @@ definition from the proof has to be trusted. Conventions:
   interiors.
 * Squares are indexed by their side, so each side is used exactly once.
 * Coordinates in `ℕ` keep a square inside the quarter-plane.
+* `two_slit_planes` uses compact sets in `ℂ`; its docstring explains the model.
 -/
 
 @[expose] public section
