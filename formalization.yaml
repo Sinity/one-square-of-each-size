@@ -1,0 +1,146 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "One square of each size"
+  description: >-
+    One set of squares with sides 1, 2, 3, ..., each used exactly once, tiles r
+    quarter-planes at once, for every r >= 1, and the squares 1, ..., n stay
+    within C n^(37/24) of the corners. In particular the quarter-plane and the
+    half-plane can be tiled with one square of each positive integer side, and
+    so can the plane together with one extra square of any real side s >= 0.
+    The first statement, without the growth bound, also holds with one square
+    of each positive rational side. There is a constant C such that for every
+    n >= 1, every set F of integers from 1 to n and every integer
+    L >= C n^(37/24), the square of side L is tiled by at least two different
+    squares whose sides up to n are exactly those in F. The positive integers
+    split into finite sets with at least two elements each, such that the
+    squares with sides in each set tile a square whose side lies in a given
+    infinite set. There is a tiling of the plane by one square of each side in
+    which the squares 1, ..., n lie in a square of side at most C n^(37/24),
+    and which can be laid one square at a time, each sharing a segment with an
+    earlier one, so that every side laid is at most C s^(25/24) for every side
+    s not yet laid. In every such tiling a rectangle containing the squares
+    1, ..., n has perimeter at least 2 n^(3/2). Two lemmas are also stated.
+    Lemma 1 tiles k rectangles with sides between N/4 and 4N at once by
+    different squares that avoid a given finite set X, if N is large and
+    |X| + 16 k N^(1/100) <= N^(97/100). Lemma 2 does the same for k equal
+    squares and also uses every side of a given set F.
+  authors: ["Sinity"]
+  responsible_maintainers: ["Sinity"]
+  license: "Apache-2.0"
+related_formalizations:
+  - id: "https://github.com/Sinity/consecutive-squares/tree/a6ffed348fcbc69a7ba1895be4c1032b9c4ece61"
+    relationship: builds-on
+    note: "ConsecutiveSquares.lean is a copy of its Solution.lean, which adapts Left to Solve files. The lemma that fills one rectangle with squares of distinct sides comes from there. The statements selected here are different."
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["52C20", "05B45", "68V15"]
+sources:
+  - title: "Squaring the plane"
+    authors: ["Frederick V. Henle", "James M. Henle"]
+    type: paper
+    relationship: background
+    id: "https://www.squaring.net/sq/stp/stp.pdf"
+    note: "Tiles the plane with one square of each side and asks about the half-plane and the quarter-plane (p. 11)."
+  - title: "Squaring and not squaring one or more planes"
+    authors: ["Frederick V. Henle", "James M. Henle"]
+    type: paper
+    relationship: background
+    id: "https://www.squaring.net/sq/stp/113.pdf"
+    note: "Repeats the question and asks for a tiling with polynomial growth (p. 16)."
+  - title: "Consecutive squares in disjoint rectangles"
+    authors: ["Sinity"]
+    type: paper
+    relationship: background
+    id: "https://hexagonmath.org/2612.05604"
+    note: "Source of the filling lemma."
+  - title: "Tiling the half-plane with squares of integral sides"
+    authors: ["Emma Hartman"]
+    type: other
+    relationship: background
+    id: "http://hdl.handle.net/11040/23889"
+    note: "Undergraduate thesis, 2014. Only the abstract was available; it does not say whether every integer is used. No priority over it is claimed."
+status:
+  scope: >-
+    The eleven statements in comparator.json. Not covered: the gluing for
+    Zwicker's two slit planes, and the remark that the exponent in Theorem 3
+    cannot be less than 3/2.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["Anthropic Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude agents found the arguments, reviewed them, wrote the Lean proof
+        and the paper.
+      prompting_notes: "Tile a quarter-plane with exactly one square of each positive integer side, and formalize the proof."
+  spend_usd: "Subscription usage, cost not separately measured."
+  notes: >-
+    Sinity directed the project. The filling lemma comes from the
+    consecutive-squares project, whose repository names the models that worked
+    on it.
+fidelity:
+  divergences: >-
+    The selected statement of Theorem 1 is proved by the construction of
+    Section 3 of the paper, which gives the growth bound. The shorter doubling
+    proof of Section 1 is also formalized, as
+    SquareTilings.quarter_planes_by_doubling, and is not among the selected
+    theorems. The formal cells have sides
+    between N and 2N, and the rationals in Theorem 2 are placed in a slightly
+    different order. Squares are half-open, or sets of unit cells for integer
+    coordinates, so that each point or cell lies in exactly one square.
+review:
+  status: agent-reviewed
+  reviewers: ["Anthropic Claude agents"]
+  notes: "No human mathematical review is claimed."
+alignment:
+  namespace: "OneSquareOfEachSize"
+  statements:
+    - source: "paper, Lemma 1"
+      lean: "OneSquareOfEachSize.lemma_1"
+      module: "Check"
+      status: proved
+    - source: "paper, Lemma 2"
+      lean: "OneSquareOfEachSize.lemma_2"
+      module: "Check"
+      status: proved
+    - source: "paper, Theorem 1, with the growth bound"
+      lean: "OneSquareOfEachSize.theorem_1"
+      module: "Check"
+      status: proved
+    - source: "paper, Theorem 1, one quarter-plane"
+      lean: "OneSquareOfEachSize.quarter_plane"
+      module: "Check"
+      status: proved
+    - source: "paper, Section 1, half-plane"
+      lean: "OneSquareOfEachSize.half_plane"
+      module: "Check"
+      status: proved
+    - source: "paper, Section 1, one extra square of any size"
+      lean: "OneSquareOfEachSize.plane_with_extra_square"
+      module: "Check"
+      status: proved
+    - source: "paper, Theorem 2"
+      lean: "OneSquareOfEachSize.theorem_2"
+      module: "Check"
+      status: proved
+    - source: "paper, Theorem 3"
+      lean: "OneSquareOfEachSize.theorem_3"
+      module: "Check"
+      status: proved
+    - source: "paper, Corollary in Section 2"
+      lean: "OneSquareOfEachSize.corollary"
+      module: "Check"
+      status: proved
+    - source: "paper, Theorem 4"
+      lean: "OneSquareOfEachSize.theorem_4"
+      module: "Check"
+      status: proved
+    - source: "paper, Theorem 4, lower bound"
+      lean: "OneSquareOfEachSize.theorem_4_lower_bound"
+      module: "Check"
+      status: proved
+acknowledgements: "Frederick and James Henle, whose question started this work, Stuart Anderson's squaring.net, the Left to Solve contributors, and the Lean and Mathlib communities."

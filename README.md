@@ -1,0 +1,60 @@
+# One square of each size
+
+[Paper (PDF)](paper/one-square-of-each-size.pdf) · [Statements: `Check.lean`](Check.lean) · [Statements without proofs: `Challenge.lean`](Challenge.lean) · [Provenance](formalization.yaml)
+
+You have one square tile of side 1, one of side 2, one of side 3, and so on forever. Can you cover a quarter of the plane with them, using every tile, with no gaps and no overlaps?
+
+**Yes.** Frederick and James Henle [showed in 2008](https://www.squaring.net/sq/stp/stp.pdf) that the whole plane can be covered in this way. They asked whether a half-plane or a quarter-plane can be covered too, and [in 2015](https://www.squaring.net/sq/stp/113.pdf#page=16) they still did not know. Both can.
+
+<p align="center"><img src="paper/quarter-plane.svg" width="420" alt="The first four steps. A square board in the corner doubles again and again, and the tiles 1, 2, 3 and 4 sit in the middle of new regions"></p>
+
+The plan of the proof. At every step the finished board doubles. The smallest tile not yet used goes into the middle of one of the new squares, and every other region is cut into many different tiles that have not been used. The drawing is not to scale: the first board is so large that tiles 1 to 4 would be invisible in it, and the proof does not say how large it must be.
+
+## What is proved
+
+[`Check.lean`](Check.lean) states everything in plain inequalities between coordinates. This is the quarter-plane:
+
+```lean
+theorem quarter_plane : ∃ x y : ℕ → ℕ, ∀ u v : ℕ,
+    ∃! n, 1 ≤ n ∧ x n ≤ u ∧ u < x n + n ∧ y n ≤ v ∧ v < y n + n
+```
+
+The square of side *n* sits at the point (*x n*, *y n*), and every unit cell (*u*, *v*) lies in exactly one square.
+
+| Lean name | Statement |
+|---|---|
+| `theorem_1` | One set of squares with sides 1, 2, 3, … tiles *r* quarter-planes at once, for every *r* ≥ 1. The squares 1, …, *n* stay within *C n*^(37/24) of the corners. |
+| `quarter_plane`, `half_plane` | The quarter-plane and the half-plane. |
+| `plane_with_extra_square` | The plane, with one extra square of any real side. |
+| `theorem_2` | The same as the first statement, with one square of each positive rational side. |
+| `theorem_3` | Any set *F* of sides up to *n* is the exact set of small tiles in a tiling of a square by different squares, for every outer side *L* ≥ *C n*^(37/24). |
+| `corollary` | The positive integers split into finite sets, each with at least two elements, such that the squares with sides in each set tile a square. |
+| `theorem_4` | A tiling of the plane in which the squares 1, …, *n* lie in a square of side *C n*^(37/24). It can be laid one square at a time, each touching an earlier one, with the largest side used at most *C s*^(25/24), where *s* is the smallest side not yet used. |
+| `theorem_4_lower_bound` | In every such tiling, a rectangle that contains the squares 1, …, *n* has perimeter at least 2*n*^(3/2). |
+| `lemma_1`, `lemma_2` | The two filling lemmas behind these results. |
+
+All names are in the namespace `OneSquareOfEachSize`. Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used, with no `sorry` and no `native_decide`.
+
+`theorem_1` is proved by the construction in Section 3 of the paper, which also gives the growth bound. The shorter doubling proof in Section 1 is formalized separately, as `SquareTilings.quarter_planes_by_doubling` in [`Doubling.lean`](SquareTilings/Doubling.lean). Not in Lean: the gluing for Zwicker's two slit planes, and the remark that the exponent in Theorem 3 cannot be less than 3/2.
+
+## Checking it
+
+```sh
+lake exe cache get
+lake build                                 # prints the axiom report from Check.lean
+lake comparator --config comparator.json   # Challenge.lean against Check.lean
+```
+
+Lean and Mathlib are pinned at 4.37.1, and every file is a Lean module. @@CHECKED@@
+
+The new part of the proof is in [`SquareTilings/`](SquareTilings/), about 2,600 lines with the statement file. [`SquareTilings.lean`](SquareTilings.lean) has a table that says where each statement of the paper is proved. [`ConsecutiveSquares.lean`](ConsecutiveSquares.lean) is the Lean proof of our earlier paper [Consecutive squares in disjoint rectangles](https://github.com/Sinity/consecutive-squares), copied without changes. It supplies the lemma that fills one rectangle and avoids given sides.
+
+## Earlier work
+
+Emma Hartman's undergraduate thesis [*Tiling the half-plane with squares of integral sides*](http://hdl.handle.net/11040/23889) (Wheaton College, Massachusetts, 2014) was not available to us. Its abstract does not say whether every integer is used. We make no claim of priority over it.
+
+## Contributions
+
+Sinity directed the project. Claude agents (Anthropic) found the arguments, checked them, wrote the Lean proof and the paper. The filling lemma rests on the consecutive-squares project, where OpenAI Codex and Claude agents developed the mathematics and Codex agents wrote the Lean proof, which adapts files from [Left to Solve](https://lefttosolve.com) (see [NOTICE](NOTICE)). No human mathematical review is claimed.
+
+The whole repository, including the paper, is licensed under Apache-2.0 (`LICENSE`). The paper is also available under CC BY 4.0 (`NOTICE`).
