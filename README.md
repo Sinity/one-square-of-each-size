@@ -45,7 +45,9 @@ lake build                                 # prints the axiom report from Check.
 lake comparator --config comparator.json   # Challenge.lean against Check.lean
 ```
 
-Lean and Mathlib are pinned at 4.37.1, and every file is a Lean module. @@CHECKED@@
+Lean and Mathlib are pinned at 4.37.1, and every file is a Lean module. All project files were built from a fresh clone in an empty directory, with the prebuilt Mathlib cache, and Comparator accepted the eleven statements with the Lean kernel, con-ron and NanoDa. This was done on our own machine, so it is not an independent rebuild.
+
+`python3 paper/figure_square.py` checks the squared square in Figure 2 of the paper and prints its drawing commands.
 
 The new part of the proof is in [`SquareTilings/`](SquareTilings/), about 2,600 lines with the statement file. [`SquareTilings.lean`](SquareTilings.lean) has a table that says where each statement of the paper is proved. [`ConsecutiveSquares.lean`](ConsecutiveSquares.lean) is the Lean proof of our earlier paper [Consecutive squares in disjoint rectangles](https://github.com/Sinity/consecutive-squares), copied without changes. It supplies the lemma that fills one rectangle and avoids given sides.
 
