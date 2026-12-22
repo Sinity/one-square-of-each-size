@@ -2,7 +2,7 @@
 
 [Paper (PDF)](paper/one-square-of-each-size.pdf) · [Statements: `Check.lean`](Check.lean) · [Statements without proofs: `Challenge.lean`](Challenge.lean) · [Provenance](formalization.yaml)
 
-[Hexagon 2612.06070](https://hexagonmath.org/2612.06070) · [Diderot](https://projectdiderot.com/papers/f5f9b7ca-85ea-4416-8386-d5f145f41758). Version 2 of the paper: four further claims are now proved in Lean.
+[Hexagon 2612.06070](https://hexagonmath.org/2612.06070) · [Diderot](https://projectdiderot.com/papers/b304ffd3-6e22-4134-b378-3dfff1514df2). Version 2 of the paper: four further claims are now proved in Lean.
 
 You have one square tile of side 1, one of side 2, one of side 3, and so on forever. Can you cover a quarter of the plane with them, using every tile, with no gaps and no overlaps?
 
