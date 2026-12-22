@@ -4,6 +4,9 @@ public import SquareTilings.Doubling
 public import SquareTilings.Regions
 public import SquareTilings.Rational
 public import SquareTilings.Plane
+public import SquareTilings.Bounds
+public import SquareTilings.Surface
+public import SquareTilings.Duijvestijn
 
 /-!
 # One square of each size
@@ -18,11 +21,15 @@ restates them in plain coordinates.
 | Theorem 1 with growth               | `Quarter`    | `quarter_planes`                 |
 | Half-plane, plane with extra square | `Regions`    | `half_plane`, `plane_with_guest` |
 | Theorem 2 (rational sides)          | `Rational`   | `rational_quarter_planes`        |
+| Theorem 2, half-plane               | `Rational`   | `rational_half_plane`            |
 | Lemma 2 (many squares)              | `Prescribed` | `many_squares`                   |
 | Theorem 3 (prescribed small tiles)  | `Prescribed` | `prescribed`                     |
+| Theorem 3, exponent at least 3/2    | `Bounds`     | `exponent_lower`                 |
 | Corollary (partition)               | `Prescribed` | `partition`                      |
 | Theorem 4 (plane, growth, order)    | `Plane`      | `plane`                          |
 | Theorem 4, lower bound              | `Plane`      | `perimeter_lower`                |
+| Two slit planes glued crosswise     | `Surface`    | `slit_planes`                    |
+| The square of side 112              | `Duijvestijn` | `Duijvestijn.tiling`             |
 
 How the files build on each other:
 
@@ -39,5 +46,8 @@ How the files build on each other:
             +---- Doubling    Theorem 1 as printed
             +---- Regions     half-plane, plane with an extra square
             +---- Rational    Theorem 2
+            +---- Surface     two slit planes
             +---- Plane       Theorem 4
+
+Bounds (area) is used by Plane. Duijvestijn stands alone.
 -/

@@ -347,4 +347,55 @@ theorem rational_quarter_planes (r : ℕ) (hr : 1 ≤ r) :
     exact (cover (max i (m + 1)) (le_max_right _ _)).unique ⟨h1, hk', hc'⟩
       ⟨h2, by rw [h3]; exact hk, by rw [h3]; exact hc⟩
 
+/-- One square of each positive rational side tiles the half-plane `v ≥ 0`: the closed
+squares cover it, and any two are separated by a horizontal or vertical line. -/
+theorem rational_half_plane : ∃ x y : ℚ → ℚ, (∀ q, 0 < q → 0 ≤ y q) ∧
+    (∀ u v : ℝ, 0 ≤ v → ∃ q : ℚ, 0 < q ∧ ((x q : ℝ) ≤ u ∧ u ≤ x q + q) ∧
+      ((y q : ℝ) ≤ v ∧ v ≤ y q + q)) ∧
+    ∀ p q, 0 < p → 0 < q → p ≠ q →
+      x p + p ≤ x q ∨ x q + q ≤ x p ∨ y p + p ≤ y q ∨ y q + q ≤ y p := by
+  obtain ⟨k, x, y, h0, h⟩ := rational_quarter_planes 2 (by norm_num)
+  have two (q : ℚ) (hk : k q ≠ 0) : k q = 1 := by omega
+  refine ⟨fun q => if k q = 0 then x q else -x q - q, y, fun q hq => (h0 q hq).2, ?_, ?_⟩
+  · intro u v hv
+    rcases le_total 0 u with hu | hu
+    · obtain ⟨q, ⟨hq, hk, ⟨h1, h2⟩, h3, h4⟩, -⟩ := h 0 u v hu hv
+      exact ⟨q, hq, by simpa [hk] using ⟨h1, h2.le⟩, h3, h4.le⟩
+    · obtain ⟨q, ⟨hq, hk, ⟨h1, h2⟩, h3, h4⟩, -⟩ := h 1 (-u) v (by linarith) hv
+      refine ⟨q, hq, ?_, h3, h4.le⟩
+      simp only [hk, one_ne_zero, ite_false]
+      push_cast
+      constructor <;> linarith
+  · intro p q hp hq hne
+    by_contra! hsep
+    obtain ⟨h1, h2, h3, h4⟩ := hsep
+    have hxp := (h0 p hp).1
+    have hxq := (h0 q hq).1
+    have hk : k p = k q := by
+      by_cases kp : k p = 0 <;> by_cases kq : k q = 0
+      · rw [kp, kq]
+      · simp only [kp, kq, ite_true, ite_false] at h1 h2
+        linarith
+      · simp only [kp, kq, ite_true, ite_false] at h1 h2
+        linarith
+      · rw [two p kp, two q kq]
+    have h5 : x q < x p + p ∧ x p < x q + q := by
+      by_cases kq : k q = 0
+      · simp only [hk, kq, ite_true] at h1 h2
+        exact ⟨h1, h2⟩
+      · simp only [hk, kq, ite_false] at h1 h2
+        constructor <;> linarith
+    refine hne ((h (k q) ((max (x p) (x q) : ℚ) : ℝ) ((max (y p) (y q) : ℚ) : ℝ) ?_ ?_).unique
+      ⟨hp, hk, ⟨?_, ?_⟩, ?_, ?_⟩ ⟨hq, rfl, ⟨?_, ?_⟩, ?_, ?_⟩)
+    · exact_mod_cast hxp.trans (le_max_left _ _)
+    · exact_mod_cast (h0 p hp).2.trans (le_max_left _ _)
+    · exact_mod_cast le_max_left _ _
+    · exact_mod_cast max_lt (by linarith) h5.1
+    · exact_mod_cast le_max_left _ _
+    · exact_mod_cast max_lt (by linarith) h3
+    · exact_mod_cast le_max_right _ _
+    · exact_mod_cast max_lt h5.2 (by linarith)
+    · exact_mod_cast le_max_right _ _
+    · exact_mod_cast max_lt h4 (by linarith)
+
 end SquareTilings

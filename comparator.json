@@ -12,7 +12,11 @@
     "OneSquareOfEachSize.theorem_3",
     "OneSquareOfEachSize.corollary",
     "OneSquareOfEachSize.theorem_4",
-    "OneSquareOfEachSize.theorem_4_lower_bound"
+    "OneSquareOfEachSize.theorem_4_lower_bound",
+    "OneSquareOfEachSize.two_slit_planes",
+    "OneSquareOfEachSize.theorem_3_exponent",
+    "OneSquareOfEachSize.rational_half_plane",
+    "OneSquareOfEachSize.duijvestijn"
   ],
   "definition_names": [],
   "permitted_axioms": [

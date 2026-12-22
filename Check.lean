@@ -135,6 +135,36 @@ theorem theorem_4_lower_bound (x y : ℕ → ℤ)
     2 * (n : ℝ) ^ ((3 : ℝ) / 2) ≤ 2 * (w + l) :=
   SquareTilings.perimeter_lower h n a b w l hin
 
+/-- **Theorem 1 for `r = 8`, two slit planes glued crosswise.** A point of the glued surface
+is a complex number `w`, and it lies above the point `w ^ 2` of the plane. Square number `n` is
+a compact set that `w ↦ w ^ 2` maps injectively onto a closed square of side `n`. The squares
+cover the surface, and their interiors are disjoint. -/
+theorem two_slit_planes : ∃ T : ℕ → Set ℂ,
+    (∀ n, IsCompact (T n) ∧ Set.InjOn (fun w : ℂ => w ^ 2) (T n) ∧
+      ∃ a b : ℝ, (fun w : ℂ => w ^ 2) '' T n =
+        {z | (a ≤ z.re ∧ z.re ≤ a + n) ∧ (b ≤ z.im ∧ z.im ≤ b + n)}) ∧
+    (∀ w, ∃ n, 1 ≤ n ∧ w ∈ T n) ∧
+    ∀ m n, 1 ≤ m → 1 ≤ n → m ≠ n → Disjoint (interior (T m)) (interior (T n)) :=
+  SquareTilings.slit_planes
+
+/-- **Theorem 3, the exponent.** For the sets `F = {1, …, n}`, no exponent below `3/2` works. -/
+theorem theorem_3_exponent (C e : ℝ) (H : ∀ n : ℕ, 1 ≤ n → ∃ (L : ℕ) (S : Finset ℕ),
+    (L : ℝ) ≤ C * (n : ℝ) ^ e ∧ Tiles L L S ∧ Icc 1 n ⊆ S) : 3 / 2 ≤ e :=
+  SquareTilings.exponent_lower H
+
+/-- One square of each positive rational side tiles the half-plane `v ≥ 0`: the closed squares
+cover it, and any two of them are separated by a horizontal or vertical line. -/
+theorem rational_half_plane : ∃ x y : ℚ → ℚ, (∀ q, 0 < q → 0 ≤ y q) ∧
+    (∀ u v : ℝ, 0 ≤ v → ∃ q : ℚ, 0 < q ∧ ((x q : ℝ) ≤ u ∧ u ≤ x q + q) ∧
+      ((y q : ℝ) ≤ v ∧ v ≤ y q + q)) ∧
+    ∀ p q, 0 < p → 0 < q → p ≠ q →
+      x p + p ≤ x q ∨ x q + q ≤ x p ∨ y p + p ≤ y q ∨ y q + q ≤ y p :=
+  SquareTilings.rational_half_plane
+
+/-- Duijvestijn's example: 21 different squares tile the square of side 112. -/
+theorem duijvestijn : ∃ S : Finset ℕ, S.card = 21 ∧ Tiles 112 112 S :=
+  ⟨_, SquareTilings.Duijvestijn.tiling.2, SquareTilings.Duijvestijn.tiling.1⟩
+
 end OneSquareOfEachSize
 
 -- the printed proof of Theorem 1, without the growth bound
@@ -151,3 +181,7 @@ end OneSquareOfEachSize
 #print axioms OneSquareOfEachSize.corollary
 #print axioms OneSquareOfEachSize.theorem_4
 #print axioms OneSquareOfEachSize.theorem_4_lower_bound
+#print axioms OneSquareOfEachSize.two_slit_planes
+#print axioms OneSquareOfEachSize.theorem_3_exponent
+#print axioms OneSquareOfEachSize.rational_half_plane
+#print axioms OneSquareOfEachSize.duijvestijn

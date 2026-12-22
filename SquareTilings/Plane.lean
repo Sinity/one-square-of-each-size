@@ -1,6 +1,7 @@
 module
 
 public import SquareTilings.Quarter
+public import SquareTilings.Bounds
 import Mathlib.Tactic
 
 /-!
@@ -303,21 +304,15 @@ theorem perimeter_lower {x y : ℕ → ℤ} (h : ∀ u v, ∃! n, 1 ≤ n ∧ ZC
     have := card_le_card hsub
     rw [card_biUnion hdis] at this
     simpa [hcard] using this
-  have h2 : ∀ n : ℕ, n ^ 3 ≤ 3 * ∑ i ∈ Icc 1 n, i ^ 2 := by
-    intro n
-    induction n with
-    | zero => simp
-    | succ n ih =>
-      have h3 : n ^ 3 + 3 * (n + 1) ^ 2 = (n + 1) ^ 3 + (3 * n + 2) := by ring
-      rw [sum_Icc_succ_top (by omega), Nat.mul_add]
-      omega
   have h3 : n ^ 3 ≤ (w + l) ^ 2 := by
     have e1 : 3 * (w * l) ≤ (w + l) ^ 2 := by
       zify
       nlinarith [sq_nonneg ((w : ℤ) - l),
         Int.mul_nonneg (Int.natCast_nonneg w) (Int.natCast_nonneg l)]
-    have := h2 n
-    omega
+    rcases Nat.eq_zero_or_pos n with rfl | hn
+    · simp
+    · have := cube_lt_sum_sq hn
+      omega
   have h4 : (n : ℝ) ^ ((3 : ℝ) / 2) ≤ w + l := by
     refine (pow_le_pow_iff_left₀ (by positivity) (by positivity) (by norm_num : 2 ≠ 0)).1 ?_
     rw [← Real.rpow_natCast ((n : ℝ) ^ ((3 : ℝ) / 2)), ← Real.rpow_mul (Nat.cast_nonneg n),
