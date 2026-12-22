@@ -9,10 +9,15 @@ project:
     half-plane can be tiled with one square of each positive integer side, and
     so can the plane together with one extra square of any real side s >= 0.
     The first statement, without the growth bound, also holds with one square
-    of each positive rational side. There is a constant C such that for every
+    of each positive rational side; in particular the half-plane can be tiled
+    with these squares. Two planes slit along a ray and glued crosswise,
+    modelled as the complex numbers w lying above w^2, are tiled by one square
+    of each positive integer side. There is a constant C such that for every
     n >= 1, every set F of integers from 1 to n and every integer
     L >= C n^(37/24), the square of side L is tiled by at least two different
-    squares whose sides up to n are exactly those in F. The positive integers
+    squares whose sides up to n are exactly those in F, and no
+    exponent below 3/2 works here, even for the sets F = {1, ..., n}. The
+    square of side 112 is tiled by 21 different squares. The positive integers
     split into finite sets with at least two elements each, such that the
     squares with sides in each set tile a square whose side lies in a given
     infinite set. There is a tiling of the plane by one square of each side in
@@ -36,6 +41,12 @@ classification:
   arxiv: ["math.CO", "math.MG"]
   msc2020: ["52C20", "05B45", "68V15"]
 sources:
+  - title: "One square of each size"
+    authors: ["Sinity"]
+    type: paper
+    relationship: formalizes
+    id: "https://hexagonmath.org/2612.06070"
+    note: "The paper of this project, also in paper/. The selected theorems formalize its theorems, lemmas, corollary and further claims."
   - title: "Squaring the plane"
     authors: ["Frederick V. Henle", "James M. Henle"]
     type: paper
@@ -62,9 +73,9 @@ sources:
     note: "Undergraduate thesis, 2014. Only the abstract was available; it does not say whether every integer is used. No priority over it is claimed."
 status:
   scope: >-
-    The eleven statements in comparator.json. Not covered: the gluing for
-    Zwicker's two slit planes, and the remark that the exponent in Theorem 3
-    cannot be less than 3/2.
+    The fifteen statements in comparator.json. Not covered: that the model of
+    the two slit planes, w above w^2, is the surface obtained by cutting and
+    gluing.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -141,6 +152,22 @@ alignment:
       status: proved
     - source: "paper, Theorem 4, lower bound"
       lean: "OneSquareOfEachSize.theorem_4_lower_bound"
+      module: "Check"
+      status: proved
+    - source: "paper, Section 1, two slit planes"
+      lean: "OneSquareOfEachSize.two_slit_planes"
+      module: "Check"
+      status: proved
+    - source: "paper, Remark after Theorem 3, exponent"
+      lean: "OneSquareOfEachSize.theorem_3_exponent"
+      module: "Check"
+      status: proved
+    - source: "paper, After Theorem 2, half-plane"
+      lean: "OneSquareOfEachSize.rational_half_plane"
+      module: "Check"
+      status: proved
+    - source: "paper, Figure 2, the square of side 112"
+      lean: "OneSquareOfEachSize.duijvestijn"
       module: "Check"
       status: proved
 acknowledgements: "Frederick and James Henle, whose question started this work, Stuart Anderson's squaring.net, the Left to Solve contributors, and the Lean and Mathlib communities."

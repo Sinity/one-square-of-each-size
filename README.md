@@ -2,6 +2,8 @@
 
 [Paper (PDF)](paper/one-square-of-each-size.pdf) · [Statements: `Check.lean`](Check.lean) · [Statements without proofs: `Challenge.lean`](Challenge.lean) · [Provenance](formalization.yaml)
 
+[Hexagon 2612.06070](https://hexagonmath.org/2612.06070) · [Diderot](https://projectdiderot.com/papers/f5f9b7ca-85ea-4416-8386-d5f145f41758). The PDF here is version 2. It says that four further claims are now proved in Lean; the results are the same as in the version on Hexagon and Diderot.
+
 You have one square tile of side 1, one of side 2, one of side 3, and so on forever. Can you cover a quarter of the plane with them, using every tile, with no gaps and no overlaps?
 
 **Yes.** Frederick and James Henle [showed in 2008](https://www.squaring.net/sq/stp/stp.pdf) that the whole plane can be covered in this way. They asked whether a half-plane or a quarter-plane can be covered too, and [in 2015](https://www.squaring.net/sq/stp/113.pdf#page=16) they still did not know. Both can.
@@ -12,7 +14,7 @@ The plan of the proof. At every step the finished board doubles. The smallest ti
 
 ## What is proved
 
-[`Check.lean`](Check.lean) states everything in plain inequalities between coordinates. This is the quarter-plane:
+[`Check.lean`](Check.lean) states everything directly, almost always in plain inequalities between coordinates. This is the quarter-plane:
 
 ```lean
 theorem quarter_plane : ∃ x y : ℕ → ℕ, ∀ u v : ℕ,
@@ -27,7 +29,11 @@ The square of side *n* sits at the point (*x n*, *y n*), and every unit cell (*u
 | `quarter_plane`, `half_plane` | The quarter-plane and the half-plane. |
 | `plane_with_extra_square` | The plane, with one extra square of any real side. |
 | `theorem_2` | The same as the first statement, with one square of each positive rational side. |
+| `rational_half_plane` | The half-plane with one square of each positive rational side. |
+| `two_slit_planes` | Two planes slit along a ray and glued crosswise, tiled with one square of each side 1, 2, 3, … |
 | `theorem_3` | Any set *F* of sides up to *n* is the exact set of small tiles in a tiling of a square by different squares, for every outer side *L* ≥ *C n*^(37/24). |
+| `theorem_3_exponent` | No exponent below 3/2 works in Theorem 3. |
+| `duijvestijn` | Duijvestijn's example: 21 different squares tile the square of side 112. |
 | `corollary` | The positive integers split into finite sets, each with at least two elements, such that the squares with sides in each set tile a square. |
 | `theorem_4` | A tiling of the plane in which the squares 1, …, *n* lie in a square of side *C n*^(37/24). It can be laid one square at a time, each touching an earlier one, with the largest side used at most *C s*^(25/24), where *s* is the smallest side not yet used. |
 | `theorem_4_lower_bound` | In every such tiling, a rectangle that contains the squares 1, …, *n* has perimeter at least 2*n*^(3/2). |
@@ -35,7 +41,9 @@ The square of side *n* sits at the point (*x n*, *y n*), and every unit cell (*u
 
 All names are in the namespace `OneSquareOfEachSize`. Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used, with no `sorry` and no `native_decide`.
 
-`theorem_1` is proved by the construction in Section 3 of the paper, which also gives the growth bound. The shorter doubling proof in Section 1 is formalized separately, as `SquareTilings.quarter_planes_by_doubling` in [`Doubling.lean`](SquareTilings/Doubling.lean). Not in Lean: the gluing for Zwicker's two slit planes, and the remark that the exponent in Theorem 3 cannot be less than 3/2.
+`theorem_1` is proved by the construction in Section 3 of the paper, which also gives the growth bound. The shorter doubling proof in Section 1 is formalized separately, as `SquareTilings.quarter_planes_by_doubling` in [`Doubling.lean`](SquareTilings/Doubling.lean).
+
+In `two_slit_planes` the glued surface is modelled by the complex numbers *w*, where *w* lies above the point *w*² of the plane. That this is the surface obtained by cutting and gluing two planes is explained in the paper and not proved in Lean.
 
 ## Checking it
 
@@ -45,15 +53,15 @@ lake build                                 # prints the axiom report from Check.
 lake comparator --config comparator.json   # Challenge.lean against Check.lean
 ```
 
-Lean and Mathlib are pinned at 4.37.1, and every file is a Lean module. All project files were built from a fresh clone in an empty directory, with the prebuilt Mathlib cache, and Comparator accepted the eleven statements with the Lean kernel, con-ron and NanoDa. This was done on our own machine, so it is not an independent rebuild.
+Lean and Mathlib are pinned at 4.37.1, and every file is a Lean module. All project files were built from a fresh clone in an empty directory, with the prebuilt Mathlib cache, and Comparator accepted the fifteen statements with the Lean kernel, con-ron and NanoDa. This was done on our own machine, so it is not an independent rebuild.
 
 `python3 paper/figure_square.py` checks the squared square in Figure 2 of the paper and prints its drawing commands.
 
-The new part of the proof is in [`SquareTilings/`](SquareTilings/), about 2,600 lines with the statement file. [`SquareTilings.lean`](SquareTilings.lean) has a table that says where each statement of the paper is proved. [`ConsecutiveSquares.lean`](ConsecutiveSquares.lean) is the Lean proof of our earlier paper [Consecutive squares in disjoint rectangles](https://github.com/Sinity/consecutive-squares), copied without changes. It supplies the lemma that fills one rectangle and avoids given sides.
+The new part of the proof is in [`SquareTilings/`](SquareTilings/), about 3,100 lines with the statement file. [`SquareTilings.lean`](SquareTilings.lean) has a table that says where each statement of the paper is proved. [`ConsecutiveSquares.lean`](ConsecutiveSquares.lean) is the Lean proof of our earlier paper [Consecutive squares in disjoint rectangles](https://github.com/Sinity/consecutive-squares), copied without changes. It supplies the lemma that fills one rectangle and avoids given sides.
 
 ## Earlier work
 
-Emma Hartman's undergraduate thesis [*Tiling the half-plane with squares of integral sides*](http://hdl.handle.net/11040/23889) (Wheaton College, Massachusetts, 2014) was not available to us. Its abstract does not say whether every integer is used. We make no claim of priority over it.
+Emma Hartman's undergraduate thesis [*Tiling the half-plane with squares of integral sides*](https://web.archive.org/web/20211208030317/https://digitalrepository.wheatoncollege.edu/handle/11040/23889) (Wheaton College, Massachusetts, 2014) was not available to us. Its abstract does not say whether every integer is used. We make no claim of priority over it.
 
 ## Contributions
 

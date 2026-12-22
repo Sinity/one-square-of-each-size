@@ -87,7 +87,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\color{jade}\smallcapline{SINITY}}
 \fancyhead[R]{\masthead{\@short}}
-\fancyfoot[L]{\masthead{\@flinks\slashsep\@pdate}}
+\fancyfoot[L]{\masthead{\ifx\@flinks\@empty\else\@flinks\slashsep\fi\@pdate}}
 \fancyfoot[R]{\masthead{\textbf{\textcolor{ink}{\thepage}}\hspace{.6em}/\hspace{.6em}\pageref*{lastpage}}}
 \renewcommand{\headrulewidth}{.4pt}\renewcommand{\footrulewidth}{0pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{thinrule}\leaders\hrule height .4pt\hfill}}
@@ -125,6 +125,14 @@
 \renewcommand{\tagform@}[1]{\maketag@@@{\color{jade}\sffamily\small(\ignorespaces#1\unskip\@@italiccorr)}}
 % --- captions, notes, lists
 \newcommand{\figcaption}[2]{\par\vspace{2pt}{\small\bd{Figure #1.}\enspace #2\par}\vspace{5pt}}
+% \fig{number}{picture}{caption}: picture and caption never part. Prefer it to \figcaption.
+\newcommand{\fig}[3]{\par\addvspace{9pt}\noindent\begin{minipage}{\linewidth}{\centering #2\par}\vspace{7pt}%
+  {\small\bd{Figure #1.}\enspace #3\par}\end{minipage}\par\addvspace{9pt}}
+\newcommand{\tabcap}[2]{\par\nobreak\vspace{2pt}{\small\bd{Table #1.}\enspace #2\par}\vspace{5pt}}
+% what Lean checked: rows  \lean{names} & Theorem 1.1 \\   The option replaces the first heading.
+\newenvironment{leantable}[1][Lean name]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering\small
+  \renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.77\linewidth}@{\hspace{4mm}}l@{}}\toprule
+  {\sffamily\bfseries #1}&{\sffamily\bfseries In this paper}\\\midrule}{\bottomrule\end{tabular}\end{minipage}\par\addvspace{8pt}}
 \newcommand{\notebox}[2]{\par\addvspace{4pt}\begingroup\setlength{\fboxsep}{6pt}\noindent
   \colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small #2}}\endgroup\par\addvspace{4pt}}
 \newcommand{\entry}[2]{\par\noindent\hangindent=1.7em\hangafter=1%
@@ -144,6 +152,17 @@
   \pgfmathsetmacro{\ga}{(#3-#4)/2}\pgfmathsetmacro{\gb}{\ga+#4}
   \draw[white,line width=.9pt] (#1+\gb,#2)--++(0,\ga) (#1+#3,#2+\gb)--++(-\ga,0) (#1+\ga,#2+#3)--++(0,-\ga) (#1,#2+\ga)--++(\ga,0);
   \fill[ink] (#1+\ga,#2+\ga) rectangle ++(#4,#4);}
+% --- words. \offer{history}{0/x,1/x,2/o}: letters offered after a word; o continues, x completes a forbidden power
+\newcommand{\offer}[2]{\begin{tikzpicture}[x=9mm,y=1mm,baseline=0]
+  \foreach \l/\k [count=\i] in {#2} {\global\let\offern\i}
+  \coordinate (r) at ({(\offern+1)/2},15);
+  \foreach \l/\k [count=\i] in {#2} {\if x\k
+      \draw[clay,line width=.7pt,densely dashed] (r)--(\i,3.2);\draw[clay,line width=.7pt,fill=white] (\i,0) circle[radius=2.5mm];
+      \node[inner sep=0pt,text=clay] at (\i,0) {\small\word{\l}};
+    \else\draw[jade,line width=.8pt] (r)--(\i,3.2);\fill[jade] (\i,0) circle[radius=2.6mm];
+      \node[inner sep=0pt,text=white] at (\i,0) {\small\word{\l}};\fi}
+  \fill[ink] (r) circle[radius=.8mm];\node[anchor=south,inner sep=5pt] at (r) {\word{#1}};
+\end{tikzpicture}}
 \makeatother
 \hypersetup{pdftitle={One square of each size},pdfsubject={Tilings that use one square of every integer side},
   pdfkeywords={square tilings, squared squares, quarter-plane, half-plane, heterogeneous tiling}}
@@ -151,7 +170,7 @@
 \newcommand{\hhb}{https://www.squaring.net/sq/stp/113.pdf\#page=16}
 \DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
 \DeclareUnicodeCharacter{2227}{\ensuremath{\land}}
-\field{TILINGS}\shorttitle{One square of each size}\paperdate{22 December 2026}
+\field{TILINGS}\shorttitle{One square of each size}\version{Version 2}\paperdate{22 December 2026}
 \footlinks{\href{\hh}{A question of Henle and Henle}\slashsep\hyperref[sec:5]{What is verified}}
 \begin{document}
 \papertitle[30.5]{One square of each size}{Research directed by Sinity. AI systems developed the proofs, code and exposition.}
@@ -321,7 +340,7 @@ The steps never change a tile that has been laid. So the tiling is an explicit i
 this consequence, with this example, as their reason for asking about the quarter-plane \href{\hh}{[1, p.~11]}.
 
 \textbf{Two slit planes.} Bill Zwicker asked about a surface made of two planes, each cut along a ray, where each side of one cut is glued to the
-opposite side of the other \href{\hhb}{[2, p.~16]}. Divide each plane into four quarter-planes that meet at the end of the ray. Theorem~1 with $r=8$ tiles the surface.
+opposite side of the other \href{\hhb}{[2, p.~16]}. Divide each plane into four quarter-planes that meet at the end of the ray. Theorem~1 with $r=8$ tiles the surface. \hyperref[sec:5]{Section~5} says how Lean describes it.
 
 \thmbox{THEOREM 2}{A quarter-plane can be tiled by squares with exactly one square of each positive rational side. More generally, one set of such
 squares can be shared out so that it tiles $r$ quarter-planes at once, for every $r\ge1$.\leanend{theorem_2}}
@@ -455,7 +474,7 @@ $1,2,\dots,n$ form a connected set for \emph{every} $n$? ``That seems unlikely,'
 \textbf{Space.} Henle and Henle also asked whether space can be filled with one cube of each size. A cube cannot be cut into finitely many different smaller cubes, so there is no filling lemma to start from.
 
 \parttitle{5}{What is verified}
-Lean~4 with Mathlib has checked Lemmas 1 and 2, Theorems 1 to 4 and the corollary. The file \texttt{Check.lean} states them in plain inequalities between coordinates, so that they can be read without the
+Lean~4 with Mathlib has checked Lemmas 1 and 2, Theorems 1 to 4, the corollary, and the further claims listed below. The file \texttt{Check.lean} states them, almost always in plain inequalities between coordinates, so that they can be read without the
 rest. For example, this is the quarter-plane:
 {\small
 \begin{verbatim}
@@ -465,15 +484,17 @@ theorem quarter_plane : ∃ x y : ℕ → ℕ, ∀ u v : ℕ,
 \vspace{-3pt}
 The square of side $n$ sits at the point $(x_n,y_n)$, and every unit cell $(u,v)$ lies in exactly one square. The half-plane (\lean{half_plane}) and the plane with one extra square of any real side
 (\lean{plane_with_extra_square}) are stated in the same way. There is no \texttt{sorry}, and all statements depend only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
-The new part has about $2\,600$ lines. It imports the Lean proof of~\cite{5}, whose cell lemma fills one rectangle and avoids given sides; Lemma~1 fills the rectangles one after another.
+The new part has about $3\,100$ lines. It imports the Lean proof of~\cite{5}, whose cell lemma fills one rectangle and avoids given sides; Lemma~1 fills the rectangles one after another.
 
 \textbf{Where the formal proof differs.} Theorem~1 is proved twice in Lean: by the doubling proof of Section~1, with slightly larger constants, and by the construction of Section~3, which also gives the growth bound stated in \texttt{Check.lean}.
 The formal cells have sides between $N$ and $2N$, and the rationals in Theorem~2 are placed in a slightly different order.
 
-\textbf{Not in Lean.} The gluing for Zwicker's two slit planes, and the remark that the exponent in Theorem~3 cannot be less than $3/2$.
+\textbf{Further claims in Lean.} The half-plane with one square of each positive rational side (\lean{rational_half_plane}); that no exponent below $3/2$ works in Theorem~3 (\lean{theorem_3_exponent}); that the square of side $112$ can be tiled by $21$ different squares (\lean{duijvestijn}); and the tiling of Zwicker's surface (\lean{two_slit_planes}).
+
+\textbf{How the surface is modelled.} In Lean a point of the surface is a complex number $w$, and it lies above the point $w^2$ of the plane. Cut both planes along the negative real axis. The numbers $w$ with positive real part form one slit plane, and those with negative real part form the other. The two halves of the imaginary axis, without $0$, are the two seams where the cuts are glued, and $0$ is the common end of the cuts. So every point of the plane except $0$ has two points above it: one in each slit plane, or, on the cut, one on each seam. This paragraph explains why the model is the glued surface; Lean does not prove it.
 
 \textbf{Repository and checks.} The Lean files and this paper are at \href{https://github.com/Sinity/one-square-of-each-size}{github.com/Sinity/one-square-of-each-size}. We built all project files from a fresh clone with the
-prebuilt Mathlib, and Comparator accepted the eleven statements with the Lean kernel, con-ron and NanoDa. This is our own check on one machine. Figure~2 is an exact tiling, checked by a short program. Figures 1, 3 and 4 are plans.
+prebuilt Mathlib, and Comparator accepted the fifteen statements in \texttt{Check.lean} with the Lean kernel, con-ron and NanoDa. This is our own check on one machine. Figure~2 is an exact tiling, also checked by a short program. Figures 1, 3 and 4 are plans.
 
 \textbf{Earlier work we could not read.} Emma Hartman's undergraduate thesis \emph{Tiling the half-plane with squares of integral sides} (Wheaton College, Massachusetts, 2014)~\cite{6} was not available to us. Its abstract reads: ``Describes an algorithm which tiles the half-plane using
 unique integral-sided squares and a compactness equation with which the algorithm can be compared to other methods of tiling the half-plane using unique squares.'' It does not say whether every integer is used. A paper from 2024
@@ -486,7 +507,7 @@ The page on this problem at squaring.net states: ``No solution to tiling the hal
 \bibentry{3}{Stuart Anderson. \href{http://www.squaring.net/sq/ss/spss/spss.html}{\emph{Simple perfect squared squares}}. squaring.net. The paper on the square of side 112 is A.\,J.\,W.~Duijvestijn, \emph{Simple perfect squared square of lowest order}, J.~Combin.\ Theory Ser.~B \textbf{25} (1978), 240--243.}
 \bibentry{4}{A.\,M.~Berkoff, J.\,M.~Henle, A.\,E.~McDonough and A.\,P.~Wesolowski. \href{http://www.squaring.net/sq/stp/IJCGApaper.pdf}{\emph{Possibilities and impossibilities in square-tiling}}. Internat.\ J.\ Comput.\ Geom.\ Appl.\ \textbf{21} (2011), 545--558.}
 \bibentry{5}{Sinity. \href{https://github.com/Sinity/consecutive-squares}{\emph{Consecutive squares in disjoint rectangles}}. \href{https://hexagonmath.org/2612.05604}{Hexagon 2612.05604} (2026), with Lean proof.}
-\bibentry{6}{Emma Hartman. \href{http://hdl.handle.net/11040/23889}{\emph{Tiling the half-plane with squares of integral sides}}. Honors thesis, Wheaton College (2014). Abstract only.}
+\bibentry{6}{Emma Hartman. \href{https://web.archive.org/web/20211208030317/https://digitalrepository.wheatoncollege.edu/handle/11040/23889}{\emph{Tiling the half-plane with squares of integral sides}}. Honors thesis, Wheaton College (2014). Abstract only.}
 \bibentry{7}{B.~Sadeghi Bigham, M.~Davoodi Monfared, S.~Mazaheri and J.~Kheyrabadi. \href{https://doi.org/10.3390/math12071027}{\emph{Tiling rectangles and the plane using squares of integral sides}}. Mathematics \textbf{12} (2024), 1027.}
 \bibentry{8}{\href{https://www.squaring.net/sq/stp/stpI.html}{\emph{Squaring the plane I}}. squaring.net, undated. Read on 22 December 2026.}
 
