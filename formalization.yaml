@@ -51,6 +51,12 @@ sources:
     relationship: formalizes
     id: "https://hexagonmath.org/2612.06070"
     note: "The paper of this project, also in paper/. The selected theorems formalize its theorems, lemmas, corollary and further claims."
+  - title: "Simple perfect squared square of lowest order"
+    authors: ["A. J. W. Duijvestijn"]
+    type: paper
+    relationship: formalizes
+    id: "https://doi.org/10.1016/0095-8956(78)90041-2"
+    note: "J. Combin. Theory Ser. B 25 (1978), 240-243. Source of the square of side 112 made of 21 different squares, which Duijvestijn found by a computer search. Lean checks this tiling (`duijvestijn`), not that 21 is the smallest possible number of squares or that the tiling is the only one with 21."
   - title: "Squaring the plane"
     authors: ["Frederick V. Henle", "James M. Henle"]
     type: paper
