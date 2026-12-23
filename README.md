@@ -1,8 +1,8 @@
 # One square of each size
 
-[Paper, version 7 (PDF)](paper/one-square-of-each-size.pdf) · [Statements: `Check.lean`](Check.lean) · [Statements without proofs: `Challenge.lean`](Challenge.lean) · [Provenance](formalization.yaml)
+[Paper, version 8 (PDF)](paper/one-square-of-each-size.pdf) · [Statements: `Check.lean`](Check.lean) · [Statements without proofs: `Challenge.lean`](Challenge.lean) · [Provenance](formalization.yaml)
 
-[Hexagon 2612.06070](https://hexagonmath.org/2612.06070) · [Diderot](https://projectdiderot.com/papers/bec12550-67b7-4ae8-9949-36c945007f4b) · [Palomar registry entry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000097&version=1). Since version 6 the paper has the title *One square of each size, and other tilings by different squares*. It contains the paper *More tilings by different squares*, whose Theorems 1 to 4 are now Theorems 5 to 8; their Lean proofs are in [more-square-tilings](https://github.com/Sinity/more-square-tilings). The theorems have not changed. Version 4 says that space cannot be filled with cubes of different integer sides, as Dawson proved in 1984; earlier versions treated this as open. Version 3 cites the proof that in no tiling of the plane by different squares are the squares 1, …, *n* connected for all *n* ≤ 25 at once; version 2 added four further claims proved in Lean.
+[Hexagon 2612.06070](https://hexagonmath.org/2612.06070) · [Diderot](https://projectdiderot.com/papers/bec12550-67b7-4ae8-9949-36c945007f4b) · [Palomar registry entry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000097&version=1). Since version 6 the paper has the title *One square of each size, and other tilings by different squares*. It contains the paper *More tilings by different squares*, whose Theorems 1 to 4 are now Theorems 5 to 8; their Lean proofs are in [more-square-tilings](https://github.com/Sinity/more-square-tilings). Version 8 improves the bounds in Theorems 3, 4, 6 and 7 by a written proof that is not in Lean (see [below](#better-bounds-in-the-paper)). Version 4 says that space cannot be filled with cubes of different integer sides, as Dawson proved in 1984; earlier versions treated this as open. Version 3 cites the proof that in no tiling of the plane by different squares are the squares 1, …, *n* connected for all *n* ≤ 25 at once; version 2 added four further claims proved in Lean.
 
 You have one square tile of side 1, one of side 2, one of side 3, and so on forever. Can you cover a quarter of the plane with them, using every tile, with no gaps and no overlaps?
 
@@ -42,9 +42,22 @@ The square of side *n* sits at the point (*x n*, *y n*), and every unit cell (*u
 
 All names are in the namespace `OneSquareOfEachSize`. Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used, with no `sorry` and no `native_decide`.
 
-`theorem_1` is proved by the construction in Section 3 of the paper, which also gives the growth bound. The shorter doubling proof in Section 1 is formalized separately, as `SquareTilings.quarter_planes_by_doubling` in [`Doubling.lean`](SquareTilings/Doubling.lean).
+`theorem_1` is proved by the construction in Section 3 of [version 7 of the paper](https://github.com/Sinity/one-square-of-each-size/blob/9090582/paper/one-square-of-each-size.pdf), which also gives the growth bound. The shorter doubling proof in Section 1 is formalized separately, as `SquareTilings.quarter_planes_by_doubling` in [`Doubling.lean`](SquareTilings/Doubling.lean).
 
 In `two_slit_planes` the glued surface is modelled by the complex numbers *w*, where *w* lies above the point *w*² of the plane. That this is the surface obtained by cutting and gluing two planes is explained in the paper and not proved in Lean.
+
+## Better bounds in the paper
+
+Version 8 of the paper proves stronger bounds than Lean has checked. They rest on a new filling lemma (Lemmas 2 and 3 of the paper), which has only a written proof.
+
+| Theorem | Written proof, version 8 | In Lean |
+|---|---|---|
+| 3 | *L* ≥ *C n*^(3/2) (log 2*n*)^21 | *L* ≥ *C n*^(37/24) |
+| 4 | the squares 1, …, *n* in a square of side O(*n*^(3/2) (log 2*n*)^21), largest side used O(*s* (log 2*s*)^21) | O(*n*^(37/24)) and O(*s*^(25/24)) |
+| 6 | at most *N*/(log *N*)^14 sides up to *N* left out | at most *N*^0.97/2 |
+| 7 | *L* ≥ *C k* (log 2*k*)^21 | *L* ≥ *C k*^(25/24) |
+
+The exponents 3/2 and 1 in Theorem 4 cannot be lowered. We do not know whether the logarithms are needed. Theorems 6 and 7 are in [more-square-tilings](https://github.com/Sinity/more-square-tilings). `lemma_2` is Lemma 2 of version 7.
 
 ## Checking it
 

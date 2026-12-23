@@ -114,6 +114,7 @@
 \newcommand{\lem}[2]{\stmt{LEMMA #1}\gdef\@endtag{\@leansmall{#2}}}
 \newcommand{\cathm}[1]{\stmt[clay]{COMPUTER-ASSISTED THEOREM #1}}
 \newcommand{\wthm}[1]{\stmt[clay]{THEOREM #1}\gdef\@endtag{\textcolor{clay}{\sffamily written proof, not formalized}}}
+\newcommand{\handend}[1]{\flushend{\footnotesize\textcolor{clay}{\sffamily [#1]}}}
 \newsavebox{\@tagbox}
 \newcommand{\upr}{\ifx\@endtag\@empty\par\else
   \sbox{\@tagbox}{\footnotesize\color{muted}[\@endtag]}%
@@ -169,7 +170,7 @@
 \newcommand{\hhb}{https://www.squaring.net/sq/stp/113.pdf\#page=16}
 \DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
 \DeclareUnicodeCharacter{2227}{\ensuremath{\land}}
-\field{TILINGS}\shorttitle{One square of each size}\version{Version 7}\paperdate{23 December 2026}
+\field{TILINGS}\shorttitle{One square of each size}\version{Version 8}\paperdate{23 December 2026}
 \footlinks{\href{\hh}{A question of Henle and Henle}\slashsep\hyperref[sec:9]{What is verified}}
 \newcommand{\fl}[1]{\lfloor#1\rfloor}\newcommand{\cl}[1]{\lceil#1\rceil}
 \newcommand{\eps}{\varepsilon}
@@ -214,14 +215,14 @@ Because each step uses up the smallest remaining tile, every tile is used sooner
 word \emph{different}. The other regions must be cut into squares of which no two are equal, in the whole infinite picture, and a tile
 used once is gone. A lemma built on our earlier work does exactly this once the regions are large enough. 
 
-\textbf{Also in this paper.} Small tiles can be chosen freely (Theorem~3), and the squares can be laid so that the first $n$ of them stay in a square of side at most a constant times $n^{37/24}$ (Theorem~4). The same tools answer four more questions.
+\textbf{Also in this paper.} Small tiles can be chosen freely (Theorem~3), and the squares can be laid so that the first $n$ of them stay in a square of side at most a constant times $n^{3/2}(\log 2n)^{21}$ (Theorem~4). The exponent $3/2$ cannot be lowered; whether the logarithm is needed is open. The same tools answer four more questions.
 
 \entry{a}{Which unbounded regions with finitely many horizontal and vertical edges can be tiled in this way, after enlarging? Exactly those of which no end is a half-strip (Theorem~5).}
 \entry{b}{Can one prescribe how often each side is used? Yes, almost without restriction \mbox{(Theorem~6)}.}
 \entry{c}{Can a torus, or the surface of a cube, be tiled by different squares so that the edges of tiles never line up to a line across it? Yes, for all large sizes and all surfaces glued from squares (Theorem~7).}
 \entry{d}{How small can a square be that is tiled by the squares $1,\dots,n$ and some larger ones? For large $n$ its area need only be slightly larger than $1^2+\dots+n^2$ (Theorem~8).}
 
-All theorems and lemmas have been checked by computer, in the proof assistant Lean. Section~9 says exactly in what form.
+Lemma~1 and Theorems 1, 2, 5 and~8 have been checked by computer, in the proof assistant Lean. For Theorems 3, 4, 6 and~7 Lean has checked slightly weaker bounds; the bounds given here rest on Lemma~2, which has only a written proof. Labels and Section~9 say what is checked in which form.
 
 \parttitle{1}{From one square to a quarter-plane}
 
@@ -368,25 +369,61 @@ Every rational $x$ is used. Once $N\ge4x$, each step uses $x$ or a number that s
 
 \parttitle{2}{Choose the small tiles freely}
 
-Squared squares are usually found by search, and one takes the small tiles as they come. With the filling lemma they can be prescribed.
+Squared squares are usually found by search, and one takes the small tiles as they come. With the filling lemma they can be prescribed. How large the outer square must be depends on how many sides can be forbidden. Lemma~1 allows about $N^{0.97}$ of them. We first improve this to $N$ divided by a power of $\log N$.
 
-\thmbox{THEOREM 3}{There is a constant $C$ with the following property. Let $n\ge1$, let $F$ be any set of integers from $1$ to $n$, and let $L\ge C\,n^{37/24}$ be an integer.
-Then the square of side $L$ can be tiled by two or more different squares, and the sides up to $n$ that occur are exactly those in $F$.\leanend{theorem_3}}
+\subsection*{Filling with a logarithmic loss}
+The idea is a recursion. Cut a rectangle into nine cells. Each cell is divisible by a prime that divides few forbidden sides. Divide the cell by this prime, and fill the smaller rectangle in the same way, until the numbers are so small that Lemma~1 can be used.
+
+\stmt[clay]{LEMMA 2 (FILLING, STRONG FORM)}
+There are constants $N_*$ and $C$ with the following property. Let $N\ge N_*$, let $R_1,\dots,R_k$ be rectangles with integer sides between $N/4$ and $4N$, and let $X$ be a finite set of forbidden side lengths. If
+\begin{equation}\label{many}
+ |X|+C\,k\,(\log N)^{8}\ \le\ \frac{N}{C(\log N)^{13}},
+\end{equation}
+then the rectangles can be tiled at once by different squares, with no side in $X$. All sides lie between $N/(C(\log N)^{4})$ and $N/2$, and each rectangle uses at most $C(\log N)^{8}$ squares.
+\handend{written proof, not formalized}
+
+\stmt[clay]{LEMMA 3 (ONE RECTANGLE)}
+There are constants $N_1,A,A'$ and $c>0$ such that, with $D(u)=A(\log u)^{13}$ and $t(u)=A'(\log u)^{8}$, the following holds for all $N\ge N_1$. Let $R$ be a rectangle with integer sides, the shorter equal to $N$
+and the longer at most $(3+\frac1{\log N})N$. Let $|X|\le N/D(N)$. Then $R$ can be tiled by at most $t(N)$ different squares with no side in $X$. All sides lie between $cN/(\log N)^4$ and $N/8$.
+\handend{written proof, not formalized}
+
+\pf \emph{Constants.} Let $N_1\ge N_0$ be so large that $\log N_1\ge 13$ and $N^{0.97}-16N^{0.01}\ge\frac12N^{0.97}$ for $N\ge N_1$. Then $u/D(u)$ increases for $u\ge N_1$.
+Choose $N_2$ with $N_2^{0.66}\ge N_1$ and so large that the finitely many statements marked ``large'' below hold for all $N\ge N_2$. Put $A=2N_2^{0.03}$, $A'=16N_2^{0.01}$ and $c=N_2^{-0.005}$.
+
+\emph{Start.} Let $N_1\le N<N_2$. Since $D(N)\ge 2N^{0.03}$, we have $|X|\le\frac12N^{0.97}$, and Lemma~1 with $k=1$ gives the tiling. It has at most $16N^{0.01}\le t(N)$ squares, with sides between $N^{0.995}\ge cN$ and $N/8$.
+
+\emph{Step.} Let $N\ge N_2$ and suppose that the lemma holds for all smaller values from $N_1$ on. Let the sides of $R$ be $U$ and $V$. We may assume $X\subseteq[1,N]$.
+
+\emph{Three primes.} Let $P$ be the set of primes in $(N^{0.25},N^{0.33}]$. By Mertens' theorem $\sum_{p\in P}1/p$ tends to $\log\frac{33}{25}=0.2776\dots$. So it is at least $0.275$, even without two of the primes (large).
+For a prime $p$ let $c_p$ be the number of $x\in X$ divisible by $p$. A positive integer up to $N$ has at most three prime factors above $N^{0.25}$. So for every $P'\subseteq P$
+\[ \sum_{p\in P'}\frac1p\,(p\,c_p)\ =\ \sum_{p\in P'}c_p\ \le\ 3|X| .\]
+If $P'$ lacks at most two primes of $P$, some $p\in P'$ therefore satisfies $p\,c_p\le 3|X|/0.275\le 11\,|X|$. In this way we find three different primes $p_0,p_1,p_2$ with this property. Their product $M$ is at most $N^{0.99}$.
+
+\emph{Nine cells.} By the Chinese remainder theorem we can write $U=u_0+u_1+u_2$ such that $u_i\equiv U$ modulo $p_i$ and $u_i\equiv0$ modulo the other two primes: choose $u_0,u_1\in[U/3,U/3+M)$ with these residues; then $u_2=U-u_0-u_1$ has the
+right residues too, and $U/3-2M<u_2\le U/3$. Cut $V=v_0+v_1+v_2$ in the same way. For each cell $(i,j)$ choose $r\in\{0,1,2\}$ different from $i$ and $j$. Then $p=p_r$ divides $u_i$ and $v_j$. Let $N'$ be the shorter side of the rectangle $\frac{u_i}p\times\frac{v_j}p$. Then (large)
+\[ \frac N{3.1\,p}\le N'\le\frac Np\le N^{0.75},\qquad N'\ge N^{0.66}\ge N_1 .\]
+The ratio of the sides is at most $3+\frac1{\log N}+O(N^{-0.01})$. This is at most $3+\frac1{\log N'}$ (large), because $\log N'\le\frac34\log N$.
+
+\emph{Filling a cell.} Treat the nine cells one after another. In the cell $(i,j)$ let $X'$ be the set of all $z$ such that $pz$ lies in $X$ or is a side already used in $R$. Tile the rectangle $\frac{u_i}p\times\frac{v_j}p$ with no side in $X'$, by the lemma for $N'$, and multiply by $p$.
+The new sides are different from each other, from all sides used before, and from all elements of~$X$. We must check that $|X'|\le N'/D(N')$. Each earlier cell has used at most $t(N^{0.75})$ squares. So
+\[ |X'|\ \le\ \frac{11\,|X|}p+9\,t(N^{0.75})\ \le\ \frac{11\,N}{p\,D(N)}+9\,t(N^{0.75}),\qquad \frac{N'}{D(N')}\ \ge\ \frac{N}{3.1\,p\,D(N^{0.75})} .\]
+Now $D(N)/D(N^{0.75})=(4/3)^{13}>42$, so the first term is at most $\frac{11}{42}\cdot\frac{N}{p\,D(N^{0.75})}$. The second is at most $\frac1{20}\cdot\frac{N}{p\,D(N^{0.75})}$, because $N/p\ge N^{0.67}$ and $180\,AA'(\log N)^{21}\le N^{0.67}$ (large; note that $AA'=32N_2^{0.04}\le32N^{0.04}$). Finally $\frac{11}{42}+\frac1{20}<\frac1{3.1}$.
+
+\emph{Counting and sizes.} The number of squares in $R$ is at most $9\,t(N^{0.75})\le t(N)$, since $(4/3)^{8}>9$. A side is at least
+\[ p\cdot\frac{cN'}{(\log N')^4}\ \ge\ \frac{cN}{3.1\,(0.75\log N)^4}\ \ge\ \frac{cN}{(\log N)^4},\]
+since $3.1\cdot0.75^4<1$, and at most $pN'/8\le N/8$. \sq
+
+\textit{Proof of Lemma 2.}\ Let $s$ be the shorter side of $R_i$ and $\ell\le16s$ the longer. If $\ell>3s$, cut $\ell$ into $\lfloor\ell/s\rfloor\le16$ nearly equal integer parts, which lie between $s$ and $2s$. Now apply Lemma~3 to all pieces, one after another, and add all sides used so far to the forbidden set.
+Since $N/4\le s\le4N$, all numbers $D(s)$ and $t(s)$ are at most constant multiples of $(\log N)^{13}$ and $(\log N)^{8}$. So \eqref{many} with a large $C$ guarantees the condition of Lemma~3 each time. \sq
+
+In one step the share of forbidden sides grows by a constant factor, and $\log N$ shrinks by a constant factor. So there are about $\log\log N$ steps, and together they cost a power of $\log N$. The powers $8$ and $13$ are what this simple version gives; we did not try to find the best ones.
+
+\subsection*{Prescribed small tiles}
+\thmbox{THEOREM 3}{There is a constant $C$ with the following property. Let $n\ge1$, let $F$ be any set of integers from $1$ to $n$, and let $L\ge C\,n^{3/2}(\log2n)^{21}$ be an integer.
+Then the square of side $L$ can be tiled by two or more different squares, and the sides up to $n$ that occur are exactly those in $F$.\handend{written proof; in Lean for $L\ge C\,n^{37/24}$, \textup{\texttt{theorem\_3}}}}
 
 So a square can have $1,2,4,7$ as its only tiles of side at most $7$, or the first million primes as its only tiles up to the millionth prime. Every large enough outer side
 $L$ works.
-
-We prove a slightly more general statement, because Section~3 needs it. Cut a square of side $L$ into $q\times q$ cells with sides $N$ or $N+1$, where $N=\lfloor L/q\rfloor\ge q$. This is possible
-because $L=qN+t$ with $0\le t<q$.
-
-\stmt{LEMMA 2 (MANY SQUARES)}
-Let $k,q\ge1$ and $L$ be integers with $N=\lfloor L/q\rfloor\ge\max(N_0,q,5)$. Let $F$ be a set of at most $q^2$ integers from $1$ to $N/4$, and $X$ a finite set of integers disjoint from
-$F$. If
-\begin{equation}\label{many}
- |X|+65\,k\,q^2N^{1/100}\le N^{97/100},
-\end{equation}
-then $k$ squares of side $L$ can be tiled at once by different squares that use every side in $F$ and no side in $X$. All other sides lie between $N^{0.995}$ and $N/8$. At most
-$65\,k\,q^2N^{1/100}$ tiles are used.
 
 \par\addvspace{9pt}\noindent\begin{minipage}{\linewidth}{\centering
 \begin{tikzpicture}[x=1mm,y=1mm,font=\sffamily\small]
@@ -406,7 +443,7 @@ $65\,k\,q^2N^{1/100}$ tiles are used.
     \node[text=white,font=\sffamily\bfseries\large] at (26.25,26.25) {4};
     \draw[clay,line width=.9pt] (0,0) rectangle (54,54);
     \node[text=muted] at (27,-4) {$N$ or $N+1$};
-    \foreach \x/\y in {16.25/10,43.25/16.25,37/43.25,10/37}{\node[text=jade,align=center] at (\x,\y) {filled by\\Lemma 1};}
+    \foreach \x/\y in {16.25/10,43.25/16.25,37/43.25,10/37}{\node[text=jade,align=center] at (\x,\y) {filled by\\Lemma 2};}
   \end{scope}
 \end{tikzpicture}
 \par}\vspace{5pt}
@@ -415,21 +452,17 @@ Not to scale: in a real tiling the cells are enormous compared with the chosen t
 \end{minipage}\par\addvspace{4pt}
 
 
-\pf Cut all $k$ squares into cells. Put the elements of $F$ in the middle of different cells of the first square, and cut the rest of these cells into four rectangles each. There are now at most
-$4kq^2$ regions. Apply Lemma~1 to them, with $X\cup F$ as the forbidden set. The regions take at most $64\,k\,q^2N^{1/100}$ tiles, and $|F|\le q^2$. \sq
+\pf Put $q=\lceil\sqrt n\,\rceil$ and $N=\lfloor L/q\rfloor$. Then $q\le2\sqrt n$ and $N\ge\frac C2n(\log2n)^{21}-1$. For large $C$ we have $N\ge q$, so the square can be cut into $q\times q$ cells with sides $N$ or $N+1$. Put the elements of $F$ in the middle of different cells, and cut the rest of these cells into four rectangles each. This is possible, since $n\le N/4$. There are now at most
+$4q^2\le16n$ regions, with sides between $N/4$ and $4N$. Fill them by Lemma~2 with $X=\{1,\dots,n\}$. Its condition \eqref{many} holds if $K n(\log N)^{21}\le N$, for some constant $K$. This is true if $C$ is large: $N/(\log N)^{21}$ increases for large $N$, and
+for the least possible $L$ we have $\log N=O(\log C+\log 2n)$. All tiles have side less than $L$, so there are at least two. \sq
 
-\textit{Proof of Theorem 3.}\ Take $k=1$, $X=\varnothing$ and $q=\lceil\sqrt n\,\rceil$, so $q\le2\sqrt n$ and $|F|\le n\le q^2$. Then
-\[ N\ \ge\ \frac{C\,n^{37/24}}{2\sqrt n}-1\ =\ \tfrac C2\,n^{25/24}-1 . \]
-If $C$ is large, then $N\ge\max(N_0,q,5)$ and $N^{96/100}\ge 260\,n$ for every $n\ge1$, because $\frac{25}{24}\cdot\frac{96}{100}=1$. This gives~\eqref{many}, since $q^2\le4n$, and also
-$n\le N/4$. Now Lemma~2 applies. The remaining tiles have side at least $N^{0.995}\ge N^{0.96}>n$. Since all tiles have side at most $N/4<L$, there are at least two. \sq
-
-The exponent $37/24=1.541\ldots$ is close to best possible. If $F=\{1,\dots,n\}$, comparing areas gives $L^2\ge1^2+\dots+n^2>n^3/3$, so $L$ has order at least $n^{3/2}$.
+The point of Theorem~3 is that $F$ is arbitrary. For $F=\{1,\dots,n\}$ and large $n$, Theorem~8 is better: there $L\ge(1+\eps)n^{3/2}/\sqrt3$ is enough, without a logarithm. For this $F$ the exponent $3/2$ cannot be lowered, since comparing areas gives $L^2\ge1^2+\dots+n^2>n^3/3$. For smaller sets $F$ we claim nothing of this kind.
 
 \stmt{COROLLARY}
 The positive integers can be divided into finite sets, each with at least two elements, such that the squares with sides in each set tile a square. The sides of these outer squares can be chosen from
-any given infinite set of integers, for example the powers of two.
+any given infinite set of integers, for example the powers of two.\leanend{corollary}
 \pf Build the sets one after another. Let $i$ be the smallest integer not used so far, and let $n$ be the largest of $i$ and all integers used so far. Apply Theorem~3 with $F=\{i\}$ and an
-allowed side $L\ge C\,n^{37/24}$. Apart from $i$, the new tiles are larger than $n$, so they are unused. Every integer is reached. \sq
+allowed side $L\ge C\,n^{3/2}(\log2n)^{21}$. Apart from $i$, the new tiles are larger than $n$, so they are unused. Every integer is reached. \sq
 
 So all the whole numbers can be dealt out into infinitely many finished puzzles: every number belongs to exactly one puzzle, and the squares of each puzzle fit together to one larger square. A single such puzzle, like the one in Figure~2, is already hard to find.
 
@@ -446,27 +479,30 @@ rectangle containing the squares $1,\dots,n$ is bounded by a polynomial in $n$ \
 polynomially bounded in terms of the smallest tile not yet used \href{\hh}{[1, p.~11]}? The answer to both is yes. Write $O(\cdot)$ for a bound up to a constant factor.
 
 \thmbox{THEOREM 4}{There is a tiling of the plane with exactly one square of each side $1,2,3,\dots$ such that, for every $n$, the squares $1,\dots,n$ lie in a square of side
-$O(n^{37/24})$. Its squares can be laid one at a time, each after the first sharing a segment with an earlier one, so that after every step
-\[ \text{largest side used}\ =\ O\bigl(s^{25/24}\bigr),\qquad s=\text{smallest side not yet used}.\]
-In every tiling of this kind, a rectangle containing the squares $1,\dots,n$ has perimeter at least $2n^{3/2}$.\leanend{theorem_4, theorem_4_lower_bound}}
+$O\bigl(n^{3/2}(\log2n)^{21}\bigr)$. Its squares can be laid one at a time, each after the first sharing a segment with an earlier one, so that after every step
+\[ \text{largest side used}\ =\ O\bigl(s\,(\log2s)^{21}\bigr),\qquad s=\text{smallest side not yet used}.\]
+In every tiling of this kind, a rectangle containing the squares $1,\dots,n$ has perimeter at least $2n^{3/2}$.\handend{written proof; in Lean with $n^{37/24}$ and $s^{25/24}$, \textup{\texttt{theorem\_4}}; lower bound in Lean, \textup{\texttt{theorem\_4\_lower\_bound}}}}
 
-The boards grow as in Figure~1, but now each step places many small tiles, as in Figure~4. The boards also grow by a larger constant factor, only to keep all exponents whole.
+So the exponent $3/2$ cannot be lowered. Neither can the exponent $1$ of $s$: after every step all of $1,\dots,s-1$ have been used, so the largest side used is at least $s-1$. We do not know whether the logarithms are needed.
 
-\pf \emph{The boards.} Tile $r$ quarter-planes, with $r=4$ for the plane. Let $M$ be a large integer, depending on $r$, and put for $j\ge0$
-\[ W_j=2^{37j}M,\qquad m_j=2^{24j},\qquad q_j=2^{12j},\qquad N_j=W_j/q_j=2^{25j}M . \]
-Step $j$ enlarges each board from side $W_j$ to side $W_{j+1}=2^{37}W_j$ by new squares of side $W_j$; step $0$ starts with empty boards. Altogether at most $k=2^{74}r$ new squares are added. Tile them by Lemma~2 with
-$L=W_j$, $q=q_j$ and $N=N_j$. For $F$ take all sides up to $m_j$ that are still unused, and for $X$ all sides used before.
+The boards grow as in Figure~1, but now each step places many small tiles, as in Figure~4, and the boards grow by a larger factor.
 
-\emph{The condition.} We have $|F|\le m_j=q_j^2$ and $m_j\le N_j/4$. Step $i$ uses at most $65\,k\,m_i\,N_i^{1/100}$ tiles, and $m_0+\dots+m_j\le2m_j$. So in step $j$ the left side of~\eqref{many} is at most
-\[ 130\,k\,m_j\,N_j^{1/100},\qquad\text{while}\qquad N_j^{96/100}=2^{24j}M^{96/100}=m_j\,M^{96/100}. \]
-Hence~\eqref{many} holds in all steps if $M^{96/100}\ge130\,k$. No side is used twice, and after step $j$ all sides up to $m_j$ have been used.
+\pf \emph{The boards.} Tile $r$ quarter-planes, with $r=4$ for the plane. Let $M\ge4$ be a large integer, depending on $r$. For $j\ge1$ put
+\[ W_j=M\,8^j j^{21},\qquad N_j=W_j/2^j=M\,4^j j^{21} .\]
+Step $j$ enlarges each board from side $W_j$ to side $W_{j+1}$; in step $1$ the old board is empty. The ratio $W_{j+1}/W_j$ lies between $8$ and $\rho=8\cdot2^{21}$. So the new part of a board consists of at most three rectangles with sides between $W_j$ and $\rho W_j$.
+Cut each side $\ell$ of such a rectangle into $\lfloor\ell/N_j\rfloor$ nearly equal integer parts. This gives cells with sides between $N_j$ and $2N_j$, at least $4^j$ and at most $K4^j$ in each board, where $K=3\rho^2$.
 
-\emph{The small tiles.} Given $n\ge2$, let $j\ge1$ be the first index with $m_j\ge n$. After step $j$ the tiles $1,\dots,n$ lie in boards of side $W_{j+1}=2^{74}W_{j-1}$. Since $n>m_{j-1}=2^{24(j-1)}$, this side is less than
-$2^{74}M\,n^{37/24}$. The four boards in the plane form one square of twice this side.
+Let $F$ be the set of all sides up to $4^j$ that are still unused. Put them in the middle of different cells and cut the rest of these cells into four rectangles. This is possible since $4^j\le N_j/4$. We now have at most $4rK4^j$ regions with sides between $N_j/4$ and $2N_j$. Fill them by Lemma~2 with $N=N_j$, where $X$ consists of $F$ and all sides used before.
+
+\emph{The condition.} Step $i$ uses at most $4^i+4rK4^i\,C(\log N_i)^{8}\le5rKC\,4^i(\log N_i)^{8}$ squares. Sum this over $i<j$ and add the new regions and $F$: the left side of \eqref{many} is at most $7rKC\,4^j(\log N_j)^{8}$. So it is enough that
+\[ 7rKC^2\,(\log N_j)^{21}\ \le\ N_j/4^j\ =\ M j^{21} .\]
+Since $\log N_j=\log M+j\log4+21\log j\le(\log M+23)\,j$, this holds for all $j\ge1$ as soon as $7rKC^2(\log M+23)^{21}\le M$, which is true for large $M$. We also take $M\ge N_*$. No side is used twice, and after step $j$ all sides up to $4^j$ have been used.
+
+\emph{The small tiles.} Given $n\ge2$, let $j\ge1$ be the first index with $4^j\ge n$. After step $j$ the tiles $1,\dots,n$ lie in boards of side $W_{j+1}=M\,8^{j+1}(j+1)^{21}$. Here $n>4^{j-1}$, so $8^{j+1}<64\,n^{3/2}$, and $j+1=O(\log2n)$. The four boards in the plane form one square of twice this side.
 
 \emph{One tile at a time.} At the end of each step the four boards form a square around the origin. Join two tiles of this square if they share a segment. This graph is connected, since a path that avoids the corners of tiles
-can join any two of them. So the new tiles can be laid in an order in which each touches the island along a segment. During step $j\ge1$ all tiles used have side at most $N_j=2^{25j}M$, and the smallest missing side $s$
-is larger than $m_{j-1}=2^{24(j-1)}$. So the largest side used is at most $2^{25}M\,s^{25/24}$. In step $0$ it is at most $M$.
+can join any two of them. So the new tiles can be laid in an order in which each touches the island along a segment. During step $j\ge2$ all tiles used have side at most $2N_j=2M4^jj^{21}$, and the smallest missing side $s$
+is larger than $4^{j-1}$. So the largest side used is $O(s(\log2s)^{21})$. In step $1$ it is bounded.
 
 \emph{The lower bound.} A rectangle containing the squares $1,\dots,n$ has area more than $n^3/3$. Its perimeter is at least four times the square root of its area, and $4/\sqrt3>2$. \sq
 
@@ -505,21 +541,21 @@ The factor $c$ is needed: a region with two notches of width and depth~1 needs t
 
 \parttitle{5}{Prescribed multiplicities}
 \thmbox{THEOREM 6}{Let $f(n)\in\{0,1,2,\dots,\infty\}$ for $n\ge1$, and let $Z=\{n:f(n)=0\}$.
-\entry{a}{If $|Z\cap[1,N]|\le\frac12N^{0.97}$ for all large $N$, then countably many quarter-planes can be tiled so that, in all of them together, the square of side $n$ is used exactly $f(n)$ times for every $n$. The same holds for any finite number $r\ge1$ of quarter-planes.}
+\entry{a}{If $|Z\cap[1,N]|\le N/(\log N)^{14}$ for all large $N$, then countably many quarter-planes can be tiled so that, in all of them together, the square of side $n$ is used exactly $f(n)$ times for every $n$. The same holds for any finite number $r\ge1$ of quarter-planes.}
 \entry{b}{If the bound holds for infinitely many $N$, then the plane can be tiled so that the square of side $n$ is used exactly $f(n)$ times for every $n$.}
-\raggedleft{\footnotesize\color{muted}[\texttt{theorem\_M\_quarter\_planes, theorem\_M\_finitely\_many, theorem\_M\_plane}]\par}}
+\handend{written proof; in Lean for $|Z\cap[1,N]|\le\frac12N^{0.97}$, \textup{\texttt{theorem\_M\_plane}} and two more}}
 \pf List all pairs $(n,i)$ with $1\le i\le f(n)$, $i<\infty$, in one sequence in which $(n,i)$ always comes before $(n,i+1)$. In each step we place one square as a \emph{centre} and all others as \emph{fillers}. A filler of side $n$ is used only if $n\notin Z$ and $n$ has not been used before; it counts as the first copy $(n,1)$. The $i$th copy of $n$ used is $(n,i)$.
 At each step the centre is the first unused pair $(n,i)$ in the list with $n\le N/4$, if there is one; by the order of the list it is the next copy of $n$.
 
-(a) Let $M_0$ be large. In step $j\ge1$ all boards get side $2^jM_0$. The first $j-1$ quadrants have boards of half that side, and the board of the $j$th quadrant is new. This adds $3(j-1)+4$ squares of side $N=2^{j-1}M_0$. Put the centre in the middle of one of them, cut the rest of that square into four rectangles, and use Lemma~1.
-Let $X$ consist of all sides used before, the centre, and $Z\cap[1,N]$; the fillers have side at most $N/8$. The sides used so far, including this step, number $O(j^2N^{0.01})$, which is below $\frac12N^{0.97}$ in all steps if $M_0$ is large. So the lemma applies. For $r$ quarter-planes open all of them in the first step.
+(a) Let $M_0$ be large. In step $j\ge1$ all boards get side $2^jM_0$. The first $j-1$ quadrants have boards of half that side, and the board of the $j$th quadrant is new. This adds $3(j-1)+4$ squares of side $N=2^{j-1}M_0$. Put the centre in the middle of one of them, cut the rest of that square into four rectangles, and use Lemma~2.
+Let $X$ consist of all sides used before, the centre, and $Z\cap[1,N]$; the fillers have side at most $N/2$. The sides used so far, including this step, number $O(j^2(\log N)^8)$, and $j=O(\log N)$. So the left side of \eqref{many} is at most $N/(\log N)^{14}+O((\log N)^{10})$, which is below $N/(C(\log N)^{13})$ in all steps if $M_0$ is large. So the lemma applies. For $r$ quarter-planes open all of them in the first step.
 
 (b) Given a finished square board of side $W$, choose $N\ge W$ for which the bound holds and the lemma applies. Surround the board by four rectangles $N\times(W+N)$ to a square of side $W+2N$. Their sides lie in $[N,2N]$. Put the centre in the middle of one of them and cut the rest of it into four rectangles, with sides in $[N/4,2N]$. Then use the lemma as in (a). Start with $W=0$ and four
 squares of side $N$. The number of sides used before is fixed when $N$ is chosen, so the condition holds for large $N$. The boards fill the plane, since $N\ge1$ on all four sides.
 
 In both cases every pair is used: only finitely many pairs stand before it, and from some step on each step uses one of these or the pair itself. No side is used more than $f(n)$ times. \pmark
 
-Examples: every size exactly $k$ times; one square of each size that is not a perfect square; any set with finite complement. With $f=1$, part (a) strengthens \cite[Theorem~2.3]{2}, where the integers are divided among countably many planes. Some condition on $Z$ is needed: the odd numbers, of density $1/2$, do not tile the plane \cite[Corollary~1.4]{2}, and neither do the
+Examples: every size exactly $k$ times; one square of each size that is not a perfect square; one square of each size from a set that misses at most $N/(\log N)^{14}$ of the numbers up to $N$. With $f=1$, part (a) strengthens \cite[Theorem~2.3]{2}, where the integers are divided among countably many planes. Some condition on $Z$ is needed: the odd numbers, of density $1/2$, do not tile the plane \cite[Corollary~1.4]{2}, and neither do the
 primes \cite[Theorem~3.1]{2}. We do not know whether every set of density~1 tiles the plane.
 
 Tilings by squares also give tilings by equilateral triangles: shear the picture and cut every rhombus along its short diagonal. With $f=1$ every side then occurs twice. In \cite{11} we save copies: many sides can occur only once. The proof there needs part~(b) for $f\le1$, which is \cite[Lemma~6]{11}.
@@ -528,10 +564,10 @@ Tilings by squares also give tilings by equilateral triangles: shear the picture
 Let $\Sigma$ be a closed surface glued from $k$ unit squares, its \emph{faces}: the $4k$ sides are glued in pairs, each pair by an isometry. Examples are the torus, the Klein bottle and the projective plane with $k=1$, and the surface of a cube with $k=6$. Any number of corners may meet in a point. Two sides of the same face may be glued to each other. Let $L\Sigma$ be the same
 surface made from squares of side~$L$. A tile may lie across a glued edge, because the surface is flat there.
 
-One can simply tile the $k$ faces one by one, by Lemma~2. Then every glued edge consists of sides of tiles. We now avoid such lines. Call a tiling \emph{free of fault lines} if every glued edge, and every segment that crosses a face from one side to the opposite side and is parallel to the other two, meets the interior of a tile. In such a tiling no straight line that runs through whole faces or along
+One can simply tile the $k$ faces, by Lemma~1. Then every glued edge consists of sides of tiles. We now avoid such lines. Call a tiling \emph{free of fault lines} if every glued edge, and every segment that crosses a face from one side to the opposite side and is parallel to the other two, meets the interior of a tile. In such a tiling no straight line that runs through whole faces or along
 glued edges, closed or not, consists only of sides of tiles.
 
-\thmbox{THEOREM 7}{There is a constant $C$ such that for every surface $\Sigma$ glued from $k$ unit squares and every integer $L\ge C\,k^{25/24}$, the surface $L\Sigma$ can be tiled without fault lines by squares whose sides are different integers.\leanend{theorem_S}}
+\thmbox{THEOREM 7}{There is a constant $C$ such that for every surface $\Sigma$ glued from $k$ unit squares and every integer $L\ge C\,k(\log2k)^{21}$, the surface $L\Sigma$ can be tiled without fault lines by squares whose sides are different integers.\handend{written proof; in Lean for $L\ge C\,k^{25/24}$, \textup{\texttt{theorem\_S}}}}
 
 \fig{6}{\begin{tikzpicture}[x=.68mm,y=.68mm,line join=round]
 \draw[muted!70,line width=.25pt] (0,0) rectangle +(4,6);
@@ -651,7 +687,7 @@ Neighbouring intervals overlap by about $2$ percent, so every vertical segment a
 \emph{Cutting the rest.} Prolong each side of a placed square within the face, in both directions, until it meets another placed square or the boundary of the face. Every corner of a placed square then lies on a cut, so the pieces of the rest have no inward corners and are rectangles. Two parallel cuts have a distance of at least $1.9$ percent, with one kind of exception: the
 squares on two opposite sides of a face have nearly the same position, so their sides are nearly on one line. But these cuts end at the central square, coming from opposite sides, and no rectangle lies between them. So the sides of all rectangles are at least $1.9$ percent. They are at most $21$ percent. In each direction the cuts have at most $14$ positions, if nearly equal ones count once, so there are at most $15\cdot15=225$ rectangles in each face.
 
-\emph{Filling.} Apply Lemma~1 to all rectangles at once, with $N=\lfloor L/15\rfloor$ and $X=\varnothing$. The sides lie in $[N/4,4N]$. The condition $16\cdot225\,k\,N^{0.01}\le N^{0.97}$ holds if $L\ge Ck^{25/24}$ and $C$ is large. The new squares have sides at most $N/8<L/100$, so they differ from the placed ones. \pmark
+\emph{Filling.} Apply Lemma~2 to all rectangles at once, with $N=\lfloor L/15\rfloor$, and let $X$ consist of the $7k$ sides of the placed squares. The sides of the rectangles lie in $[N/4,4N]$. The condition \eqref{many} is of the form $C'k(\log N)^{21}\le N$ with a constant $C'$, so it holds if $L\ge Ck(\log2k)^{21}$ and $C$ is large. \pmark
 
 \textbf{Remarks.} (i) Every new square lies inside one face, and only the $2k$ placed squares cross glued edges, away from the corners. So it does not matter how many corners meet in a point. (ii) The tilings are not simple: every filled rectangle is itself tiled by different squares, so many groups of tiles form smaller rectangles. (iii) The theorem says nothing about small $L$ or few tiles.
 
@@ -932,7 +968,7 @@ the present $N$ and $X=\varnothing$. The new sides are at least $N^{0.995}$, whi
 
 \textbf{Remarks.} (i) For $n>1$ at least one further square is needed. Without one, $1^2+\dots+n^2$ would be a square number, so $n=24$ and the side is $70$ (Watson 1918), and this square cannot be tiled by $1,\dots,24$. Korf showed this by computer~\cite{14}, and Sgall et al.\ gave a proof without one~\cite{18}. We do not know whether the number of further squares can be bounded, or be much smaller than $n^{0.95}$.
 
-(ii) The theorem does not improve the exponent $37/24$ in Theorem~4. There a later step has to place the sides that earlier fillings left out, and these no longer form long intervals.
+(ii) The theorem does not remove the logarithm in Theorem~4. There a later step has to place the sides that earlier fillings left out, and these no longer form long intervals.
 
 (iii) The number $n_0$ is enormous. Already the cells of Step~2 cost a share of order $L^{-0.02}$ of the area. For $n=10^{14}$ the number $L^{-0.02}$ is still about $0.4$.
 
@@ -944,7 +980,7 @@ $L\ge s$ if $s^2+(L-s)^2\ge A$; the shelf argument above is of this kind. They a
 \textbf{Can the first $n$ squares always be connected?} Theorem~4 puts the squares $1,\dots,n$ close together, but between them lie large tiles. Henle and Henle asked for more: is there a tiling with one square of each size in which the squares
 $1,2,\dots,n$ form a connected set for \emph{every} $n$? ``That seems unlikely,'' they wrote \href{\hhb}{[2, p.~16]}. They were right. In every tiling of the plane by squares with parallel sides and different integer side lengths that contains the squares $1,\dots,25$, the set $1,\dots,n$ is disconnected for some $n\le25$, even if contact at a corner counts as connected. In the other direction, there is a tiling of the plane with one square of each side in which $1,\dots,n$ is connected for every $n\le17$. Both are proved in Lean in our paper~\cite{9}.
 
-\textbf{The right exponent.} The smallest possible exponent in Theorem~4 is between $3/2$ and $37/24$. The number $37/24$ comes from the version of the filling lemma that has been checked, and we have no reason to think it is optimal.
+\textbf{Can the logarithm be removed?} The side in Theorem~4 is at least of order $n^{3/2}$ and at most of order $n^{3/2}(\log n)^{21}$. The design of the proof gives each small tile a cell of its own. This alone does not exclude $n^{3/2}$; the logarithms come only from Lemma~2. They would disappear if, for some $\delta>0$ and all large $N$, one could fill $\delta N$ rectangles with sides near~$N$, each with a bounded number of tiles, while avoiding any $\delta N$ given sides. We do not know whether this is true.
 
 \textbf{A tiling one can see.} All our tilings begin at a size that we cannot name. Is there a tiling of the quarter-plane by one square of each side whose first few hundred tiles can be drawn?
 
@@ -953,7 +989,24 @@ $1,2,\dots,n$ form a connected set for \emph{every} $n$? ``That seems unlikely,'
 \textbf{Other questions} stand with the theorems: whether every set of density~1 tiles the plane (Section~5), and how many further squares Theorem~8 needs (Section~7).
 
 \parttitle{9}{What is verified}
-Lean~4 with Mathlib has checked Lemmas 1 and 2, Theorems 1 to 8, the corollary, and the further claims listed below. There are two projects, \href{https://github.com/Sinity/one-square-of-each-size}{one-square-of-each-size} for Sections 1 to~3 and \href{https://github.com/Sinity/more-square-tilings}{more-square-tilings}, which uses the first, for Sections 4 to~7. In each the file \texttt{Check.lean} states the results, almost always in plain inequalities between coordinates, so that they can be read without the
+Lean~4 with Mathlib has checked Lemma~1, Theorems 1, 2, 5 and~8, the corollary, the lower bound in Theorem~4, and the further claims listed below.
+
+\textbf{What is not in Lean.} Lemmas 2 and~3 have only a written proof, found and written by an AI system. A separate AI agent that had not worked on them checked these proofs and the four theorems that use them. The bounds in Theorems 3, 4, 6 and~7 that contain logarithms use Lemma~2, so they are not in Lean either. What Lean has checked is version~7 of these four theorems:
+\begin{center}\footnotesize\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lll@{}}
+\toprule
+&\textsf{\textbf{Written proof, this version}}&\textsf{\textbf{In Lean}}\\
+\midrule
+Theorem 3&$L\ge C\,n^{3/2}(\log 2n)^{21}$&$L\ge C\,n^{37/24}$\\
+Theorem 4&side $O(n^{3/2}(\log 2n)^{21})$, largest side $O(s(\log 2s)^{21})$&$O(n^{37/24})$, $O(s^{25/24})$\\
+Theorem 6&$|Z\cap[1,N]|\le N/(\log N)^{14}$&$|Z\cap[1,N]|\le\frac12N^{0.97}$\\
+Theorem 7&$L\ge C\,k(\log 2k)^{21}$&$L\ge C\,k^{25/24}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The proofs of the Lean versions are the same with Lemma~1 in place of Lemma~2 and other parameters; version~7 of this paper prints them.
+
+\textbf{The projects.} There are two projects, \href{https://github.com/Sinity/one-square-of-each-size}{one-square-of-each-size} for Sections 1 to~3 and \href{https://github.com/Sinity/more-square-tilings}{more-square-tilings}, which uses the first, for Sections 4 to~7. In each the file \texttt{Check.lean} states the results, almost always in plain inequalities between coordinates, so that they can be read without the
 rest. For example, this is the quarter-plane:
 {\small
 \begin{verbatim}
@@ -965,8 +1018,8 @@ The square of side $n$ sits at the point $(x_n,y_n)$, and every unit cell $(u,v)
 (\lean{plane_with_extra_square}) are stated in the same way. There is no \texttt{sorry}, and all statements depend only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 The first project imports the Lean proof of~\cite{5}, whose cell lemma fills one rectangle and avoids given sides; Lemma~1 fills the rectangles one after another.
 
-\textbf{Where the formal proof differs.} Theorem~1 is proved twice in Lean: by the doubling proof of Section~1, with slightly larger constants, and by the construction of Section~3, which also gives the growth bound stated in \texttt{Check.lean}.
-The formal cells have sides between $N$ and $2N$, and the rationals in Theorem~2 are placed in a slightly different order. In Lean, Theorem~2 also gives rational positions, and Lemma~2 has its own number $N_0$ and does not assume that $F$ and $X$ are disjoint; only the sides outside $F$ then avoid $X$. In Theorem~7 the rest of a face is cut into $33$ rectangles, fewer than in Figure~6.
+\textbf{Where the formal proof differs.} Theorem~1 is proved twice in Lean: by the doubling proof of Section~1, with slightly larger constants, and by the construction of Section~3 in version~7, which also gives the growth bound stated in \texttt{Check.lean}.
+The formal cells have sides between $N$ and $2N$, and the rationals in Theorem~2 are placed in a slightly different order. In Lean, Theorem~2 also gives rational positions. In Theorem~7 the rest of a face is cut into $33$ rectangles, fewer than in Figure~6.
 
 \textbf{Further claims in Lean.} The half-plane with one square of each positive rational side (\lean{rational_half_plane}); that no exponent below $3/2$ works in Theorem~3 (\lean{theorem_3_exponent}); that the square of side $112$ can be tiled by $21$ different squares (\lean{duijvestijn}); and the tiling of Zwicker's surface (\lean{two_slit_planes}).
 
@@ -981,18 +1034,18 @@ The formal cells have sides between $N$ and $2N$, and the rationals in Theorem~2
 \toprule
 \textsf{\textbf{Here}}&\textsf{\textbf{Lean name}}&\textsf{\textbf{Before}}\\
 \midrule
-Lemmas 1, 2, Corollary&\lean{lemma_1}, \lean{lemma_2}, \lean{corollary}&the same\\
-Theorems 1 to 3&\lean{theorem_1}, \lean{theorem_2}, \lean{theorem_3}&the same\\
-Theorem 4&\lean{theorem_4}, \lean{theorem_4_lower_bound}&the same\\
+Lemma 1, Corollary&\lean{lemma_1}, \lean{corollary}&the same\\
+Theorems 1, 2, 3*&\lean{theorem_1}, \lean{theorem_2}, \lean{theorem_3}&the same\\
+Theorem 4*&\lean{theorem_4}, \lean{theorem_4_lower_bound}&the same\\
 Theorem 5&\lean{theorem_D}&M, Theorem 1\\
-Theorem 6(a)&\lean{theorem_M_quarter_planes}, \lean{theorem_M_finitely_many}&M, Theorem 2(a)\\
-Theorem 6(b)&\lean{theorem_M_plane}&M, Theorem 2(b)\\
-Theorem 7&\lean{theorem_S}&M, Theorem 3\\
+Theorem 6(a)*&\lean{theorem_M_quarter_planes}, \lean{theorem_M_finitely_many}&M, Theorem 2(a)\\
+Theorem 6(b)*&\lean{theorem_M_plane}&M, Theorem 2(b)\\
+Theorem 7*&\lean{theorem_S}&M, Theorem 3\\
 Theorem 8&\lean{theorem_E}&M, Theorem 4\\
 \bottomrule
 \end{tabular}
 \end{center}
-This is version~7 of \emph{One square of each size}, \href{https://hexagonmath.org/2612.06070}{Hexagon 2612.06070}. It contains the paper \emph{More tilings by different squares}, \href{https://hexagonmath.org/2612.06348}{Hexagon 2612.06348}; the last column gives the numbers there, marked M.
+A star marks the theorems that Lean has with the weaker bounds of the table above. Lemma~2 of version~7, \lean{lemma_2}, is no longer needed here. This is version~8 of \emph{One square of each size}, \href{https://hexagonmath.org/2612.06070}{Hexagon 2612.06070}. New are Lemmas 2 and~3 and the logarithmic bounds. It contains the paper \emph{More tilings by different squares}, \href{https://hexagonmath.org/2612.06348}{Hexagon 2612.06348}; the last column gives the numbers there, marked M.
 
 \textbf{Earlier work.} Emma Hartman's undergraduate thesis (Wheaton College, Massachusetts, 2014)~\cite{6} tiles the half-plane by squares of different integer sides in two ways. One is a sequence of growing squares, similar to the Fibonacci numbers. The other starts from two squares and repeats a pattern of four moves; her Theorem~2.4 says for which ratios of the first two sides all squares are different. These tilings do not use every integer. A tiling with exactly one square of each side was her aim too, but this ``proved difficult to extend to the half-plane'', and the thesis leaves it open. A paper from 2024
 cites the thesis and still lists the half-plane among the questions raised by the problem~\cite{7}.
