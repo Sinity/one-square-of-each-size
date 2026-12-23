@@ -471,7 +471,7 @@ $1,2,\dots,n$ form a connected set for \emph{every} $n$? ``That seems unlikely,'
 
 \textbf{A tiling one can see.} All our tilings begin at a size that we cannot name. Is there a tiling of the quarter-plane by one square of each side whose first few hundred tiles can be drawn?
 
-\textbf{Space.} Henle and Henle also asked whether space can be filled with one cube of each size. It cannot: Dawson had proved in 1984 that whenever space is filled with cubes of integer sides, two neighbouring cubes have the same size~\cite{10}.
+\textbf{Space.} Henle and Henle also asked whether space can be filled with one cube of each size. It cannot: Dawson had proved in 1984 that whenever space is filled with cubes of integer sides, two neighbouring cubes have the same size~\cite[Theorem~2]{10}.
 
 \parttitle{5}{What is verified}
 Lean~4 with Mathlib has checked Lemmas 1 and 2, Theorems 1 to 4, the corollary, and the further claims listed below. The file \texttt{Check.lean} states them, almost always in plain inequalities between coordinates, so that they can be read without the
@@ -511,7 +511,7 @@ The page on this problem at squaring.net states: ``No solution to tiling the hal
 \bibentry{7}{B.~Sadeghi Bigham, M.~Davoodi Monfared, S.~Mazaheri and J.~Kheyrabadi. \href{https://doi.org/10.3390/math12071027}{\emph{Tiling rectangles and the plane using squares of integral sides}}. Mathematics \textbf{12} (2024), 1027.}
 \bibentry{8}{\href{https://www.squaring.net/sq/stp/stpI.html}{\emph{Squaring the plane I}}. squaring.net, undated. Read on 22 December 2026.}
 \bibentry{9}{Sinity. \href{https://github.com/Sinity/connected-squares}{\emph{The small squares cannot stay together}}. \href{https://hexagonmath.org/2612.06334}{Hexagon 2612.06334} (2026), with Lean proof.}
-\bibentry{10}{R.\,J.\,M.~Dawson. \href{https://doi.org/10.1016/0097-3165(84)90007-4}{\emph{On filling space with different integer cubes}}. J.~Combin.\ Theory Ser.~A \textbf{36} (1984), 221--229. We know its result only from the review \href{https://zbmath.org/0532.05017}{Zbl 0532.05017}.}
+\bibentry{10}{R.\,J.\,M.~Dawson. \href{https://doi.org/10.1016/0097-3165(84)90007-4}{\emph{On filling space with different integer cubes}}. J.~Combin.\ Theory Ser.~A \textbf{36} (1984), 221--229.}
 
 \provenance{Sinity selected and directed this research project. Claude agents found the arguments in this paper, checked them, formalized them in Lean and wrote the text. The filling lemma rests on [5], where OpenAI Codex and Claude agents
 developed the mathematics and Codex agents wrote the Lean proof. No human mathematical review is claimed.}
