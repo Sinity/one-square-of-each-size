@@ -27,8 +27,8 @@ The square of side *n* sits at the point (*x n*, *y n*), and every unit cell (*u
 |---|---|
 | `theorem_1` | One set of squares with sides 1, 2, 3, … tiles *r* quarter-planes at once, for every *r* ≥ 1. The squares 1, …, *n* stay within *C n*^(37/24) of the corners. |
 | `quarter_plane`, `half_plane` | The quarter-plane and the half-plane. |
-| `plane_with_extra_square` | The plane, with one extra square of any real side. |
-| `theorem_2` | The same as the first statement, with one square of each positive rational side. |
+| `plane_with_extra_square` | The plane, with one extra square of any real side *s* > 0. (The statement also allows *s* = 0; the extra square is then empty, and the squares 1, 2, 3, … tile the plane alone.) |
+| `theorem_2` | One square of each positive rational side, at rational positions, tiles *r* quarter-planes at once, for every *r* ≥ 1. There is no growth bound here. |
 | `rational_half_plane` | The half-plane with one square of each positive rational side. |
 | `two_slit_planes` | Two planes slit along a ray and glued crosswise, tiled with one square of each side 1, 2, 3, … |
 | `theorem_3` | Any set *F* of sides up to *n* is the exact set of small tiles in a tiling of a square by different squares, for every outer side *L* ≥ *C n*^(37/24). |
@@ -37,7 +37,8 @@ The square of side *n* sits at the point (*x n*, *y n*), and every unit cell (*u
 | `corollary` | The positive integers split into finite sets, each with at least two elements, such that the squares with sides in each set tile a square. |
 | `theorem_4` | A tiling of the plane in which the squares 1, …, *n* lie in a square of side *C n*^(37/24). It can be laid one square at a time, each touching an earlier one, with the largest side used at most *C s*^(25/24), where *s* is the smallest side not yet used. |
 | `theorem_4_lower_bound` | In every such tiling, a rectangle that contains the squares 1, …, *n* has perimeter at least 2*n*^(3/2). |
-| `lemma_1`, `lemma_2` | The two filling lemmas behind these results. |
+| `lemma_1` | Several rectangles of similar size are tiled at once by different squares that avoid a given finite set *X* of sides. |
+| `lemma_2` | Several equal squares are tiled at once by different squares that include every side of a given set *F*. Only the sides outside *F* must avoid *X*. |
 
 All names are in the namespace `OneSquareOfEachSize`. Only the axioms `propext`, `Classical.choice` and `Quot.sound` are used, with no `sorry` and no `native_decide`.
 

@@ -7,10 +7,11 @@ project:
     quarter-planes at once, for every r >= 1, and the squares 1, ..., n stay
     within C n^(37/24) of the corners. In particular the quarter-plane and the
     half-plane can be tiled with one square of each positive integer side, and
-    so can the plane together with one extra square of any real side s >= 0.
-    The first statement, without the growth bound, also holds with one square
-    of each positive rational side; in particular the half-plane can be tiled
-    with these squares. Two planes slit along a ray and glued crosswise,
+    so can the plane together with one extra square of any real side s > 0
+    (for s = 0 this is the tiling by the integer squares alone). The first
+    statement, without the growth bound, also holds with one square of each
+    positive rational side; in particular the half-plane can be tiled with
+    these squares. Two planes slit along a ray and glued crosswise,
     modelled as the complex numbers w lying above w^2, are tiled by one square
     of each positive integer side. There is a constant C such that for every
     n >= 1, every set F of integers from 1 to n and every integer
@@ -28,8 +29,11 @@ project:
     1, ..., n has perimeter at least 2 n^(3/2). Two lemmas are also stated.
     Lemma 1 tiles k rectangles with sides between N/4 and 4N at once by
     different squares that avoid a given finite set X, if N is large and
-    |X| + 16 k N^(1/100) <= N^(97/100). Lemma 2 does the same for k equal
-    squares and also uses every side of a given set F.
+    |X| + 16 k N^(1/100) <= N^(97/100). Lemma 2 tiles k squares of side L at
+    once by different squares that include every side of a given set F; only
+    the sides outside F must avoid X. Its conditions, with N = floor(L/q), are
+    1 <= q <= N, N large, |F| <= q^2, all sides in F between 1 and N/4, and
+    |X| + 65 k q^2 N^(1/100) <= N^(97/100).
   authors: ["Sinity"]
   responsible_maintainers: ["Sinity"]
   license: "Apache-2.0"
