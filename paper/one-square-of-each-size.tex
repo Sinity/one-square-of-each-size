@@ -481,7 +481,7 @@ polynomially bounded in terms of the smallest tile not yet used \href{\hh}{[1, p
 \thmbox{THEOREM 4}{There is a tiling of the plane with exactly one square of each side $1,2,3,\dots$ such that, for every $n$, the squares $1,\dots,n$ lie in a square of side
 $O\bigl(n^{3/2}(\log2n)^{21}\bigr)$. Its squares can be laid one at a time, each after the first sharing a segment with an earlier one, so that after every step
 \[ \text{largest side used}\ =\ O\bigl(s\,(\log2s)^{21}\bigr),\qquad s=\text{smallest side not yet used}.\]
-In every tiling of this kind, a rectangle containing the squares $1,\dots,n$ has perimeter at least $2n^{3/2}$.\handend{written proof; in Lean with $n^{37/24}$ and $s^{25/24}$, \textup{\texttt{theorem\_4}}; lower bound in Lean, \textup{\texttt{theorem\_4\_lower\_bound}}}}
+In every tiling of this kind, a rectangle containing the squares $1,\dots,n$ has perimeter at least $2n^{3/2}$.\handend{written proof; in Lean with $n^{37/24}$ and $s^{25/24}$, \textup{\texttt{theorem\_4}}; lower bound for integer corners, \textup{\texttt{theorem\_4\_lower\_bound}}}}
 
 So the exponent $3/2$ cannot be lowered. Neither can the exponent $1$ of $s$: after every step all of $1,\dots,s-1$ have been used, so the largest side used is at least $s-1$. We do not know whether the logarithms are needed.
 
@@ -989,7 +989,7 @@ $1,2,\dots,n$ form a connected set for \emph{every} $n$? ``That seems unlikely,'
 \textbf{Other questions} stand with the theorems: whether every set of density~1 tiles the plane (Section~5), and how many further squares Theorem~8 needs (Section~7).
 
 \parttitle{9}{What is verified}
-Lean~4 with Mathlib has checked Lemma~1, Theorems 1, 2, 5 and~8, the corollary, the lower bound in Theorem~4, and the further claims listed below.
+Lean~4 with Mathlib has checked Lemma~1, Theorems 1, 2, 5 and~8, the corollary, the lower bound in Theorem~4 for squares and rectangles with integer corners, and the further claims listed below.
 
 \textbf{What is not in Lean.} Lemmas 2 and~3 have only a written proof, found and written by an AI system. A separate AI agent that had not worked on them checked these proofs and the four theorems that use them. The bounds in Theorems 3, 4, 6 and~7 that contain logarithms use Lemma~2, so they are not in Lean either. What Lean has checked is version~7 of these four theorems:
 \begin{center}\footnotesize\renewcommand{\arraystretch}{1.15}

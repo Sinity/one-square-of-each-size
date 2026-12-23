@@ -36,7 +36,7 @@ The square of side *n* sits at the point (*x n*, *y n*), and every unit cell (*u
 | `duijvestijn` | Duijvestijn's example: 21 different squares tile the square of side 112. |
 | `corollary` | The positive integers split into finite sets, each with at least two elements, such that the squares with sides in each set tile a square. |
 | `theorem_4` | A tiling of the plane in which the squares 1, …, *n* lie in a square of side *C n*^(37/24). It can be laid one square at a time, each touching an earlier one, with the largest side used at most *C s*^(25/24), where *s* is the smallest side not yet used. |
-| `theorem_4_lower_bound` | In every such tiling, a rectangle that contains the squares 1, …, *n* has perimeter at least 2*n*^(3/2). |
+| `theorem_4_lower_bound` | In every such tiling whose squares have integer corners, a rectangle with integer corners that contains the squares 1, …, *n* has perimeter at least 2*n*^(3/2). The paper proves it for all positions. |
 | `lemma_1` | Several rectangles of similar size are tiled at once by different squares that avoid a given finite set *X* of sides. |
 | `lemma_2` | Several equal squares are tiled at once by different squares that include every side of a given set *F*. Only the sides outside *F* must avoid *X*. |
 
@@ -80,7 +80,7 @@ Emma Hartman's undergraduate thesis [*Tiling the half-plane with squares of inte
 ## Related projects
 
 - [More tilings by different squares](https://github.com/Sinity/more-square-tilings), the Lean proofs of Theorems 5 to 8 of the paper: unbounded regions, prescribed multiplicities, surfaces, and the squares 1, …, *n* in a small square.
-- [The small squares cannot stay together](https://github.com/Sinity/connected-squares): in no tiling of the plane by different squares are the squares 1, …, *n* connected for all *n* ≤ 25 at once; for all *n* ≤ 17 there is a tiling, with one square of each size. Both are proved in Lean.
+- [The small squares cannot stay together](https://github.com/Sinity/connected-squares): in no tiling of the plane by different squares are the squares 1, …, *n* connected for all *n* ≤ 25 at once; for all *n* ≤ 17 there is a tiling, with one square of each size. Both are proved in Lean, the first for squares with parallel sides.
 - [Every triangle twice](https://github.com/Sinity/triangle-tilings): the plane tiled by equilateral triangles of sides 1, 2, 3, …, each side exactly twice.
 - [Consecutive squares in disjoint rectangles](https://github.com/Sinity/consecutive-squares): for every large *n* the squares 1, …, *n* can be split into at least two groups, each of at least two squares that tile a rectangle.
 - [Odd tiles in a perfect squared square](https://github.com/Sinity/odd-tiles): if the sides have gcd 1, at least eight tiles are odd, and at least nine if the side of the square is odd.

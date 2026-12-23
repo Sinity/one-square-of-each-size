@@ -161,7 +161,7 @@ alignment:
       lean: "OneSquareOfEachSize.theorem_4"
       module: "Check"
       status: proved
-    - source: "paper, Theorem 4, lower bound"
+    - source: "paper, Theorem 4, lower bound, for squares and rectangles with integer corners"
       lean: "OneSquareOfEachSize.theorem_4_lower_bound"
       module: "Check"
       status: proved
