@@ -170,10 +170,10 @@
 \newcommand{\hhb}{https://www.squaring.net/sq/stp/113.pdf\#page=16}
 \DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
 \DeclareUnicodeCharacter{2227}{\ensuremath{\land}}
-\field{TILINGS}\shorttitle{One square of each size}\version{Version 2}\paperdate{22 December 2026}
+\field{TILINGS}\shorttitle{One square of each size}\version{Version 3}\paperdate{23 December 2026}
 \footlinks{\href{\hh}{A question of Henle and Henle}\slashsep\hyperref[sec:5]{What is verified}}
 \begin{document}
-\papertitle[30.5]{One square of each size}{Research directed by Sinity. AI systems developed the proofs, code and exposition.}
+\papertitle[30.5]{One square of each size}{Directed by Sinity. Proofs, Lean code and text by AI systems. No human mathematical review.}
 
 You have one square tile of side 1, one of side 2, one of side 3, and so on forever. Can you cover a
 quarter of the plane with them, using every tile, with no gaps and no overlaps?
@@ -308,7 +308,7 @@ by the $n$-th step at the latest. The boards grow without end and fill the quart
 The steps never change a tile that has been laid. So the tiling is an explicit infinite process, although a hopeless one to carry out.
 
 \subsection*{What can be glued from quarter-planes}
-\begin{center}
+\par\addvspace{9pt}\noindent\begin{minipage}{\linewidth}{\centering
 \begin{tikzpicture}[x=1mm,y=1mm,font=\sffamily\small]
   \begin{scope}
    \fill[jade!34] (0,0) rectangle (20,14); \fill[clay!26] (-20,0) rectangle (0,14);
@@ -329,9 +329,9 @@ The steps never change a tile that has been laid. So the tiling is an explicit i
    \node[text=muted] at (0,-19) {plane with a guest, $r=4$};
   \end{scope}
 \end{tikzpicture}
-\end{center}
-\vspace{-4pt}
+\par}\vspace{5pt}
 {\small\textbf{Figure 3.} Each colour is a quarter-plane, and together they use one square of each whole-number side. The dark square is one extra tile, here of side $\pi$.}
+\end{minipage}\par\addvspace{4pt}
 
 \vspace{4pt}
 \textbf{Half-plane.} Two quarter-planes make a half-plane. \textbf{Plane.} Four make the plane, which gives a new proof of the theorem of Henle and Henle.
@@ -379,7 +379,7 @@ $F$. If
 then $k$ squares of side $L$ can be tiled at once by different squares that use every side in $F$ and no side in $X$. All other sides lie between $N^{0.995}$ and $N/8$. At most
 $65\,k\,q^2N^{1/100}$ tiles are used.
 
-\begin{center}
+\par\addvspace{9pt}\noindent\begin{minipage}{\linewidth}{\centering
 \begin{tikzpicture}[x=1mm,y=1mm,font=\sffamily\small]
   \foreach \i in {0,1,2}{\foreach \j in {0,1,2}{
     \pgfmathsetmacro{\t}{ifthenelse(mod(\i+\j,2)==0,30,18)}
@@ -400,10 +400,10 @@ $65\,k\,q^2N^{1/100}$ tiles are used.
     \foreach \x/\y in {16.25/10,43.25/16.25,37/43.25,10/37}{\node[text=jade,align=center] at (\x,\y) {filled by\\Lemma 1};}
   \end{scope}
 \end{tikzpicture}
-\end{center}
-\vspace{-4pt}
+\par}\vspace{5pt}
 {\small\textbf{Figure 4.} Plan of the proof for $F=\{1,2,4,7\}$, with $q=3$. Each chosen tile sits in its own cell, and pale regions are filled with tiles larger than $n$.
 Not to scale: in a real tiling the cells are enormous compared with the chosen tiles.}
+\end{minipage}\par\addvspace{4pt}
 
 
 \pf Cut all $k$ squares into cells. Put the elements of $F$ in the middle of different cells of the first square, and cut the rest of these cells into four rectangles each. There are now at most
@@ -465,7 +465,7 @@ The proof gives the same growth for $r$ quarter-planes, for every $r$.
 
 \parttitle{4}{Further questions}
 \textbf{Can the first $n$ squares always be connected?} Theorem~4 puts the squares $1,\dots,n$ close together, but between them lie large tiles. Henle and Henle asked for more: is there a tiling with one square of each size in which the squares
-$1,2,\dots,n$ form a connected set for \emph{every} $n$? ``That seems unlikely,'' they wrote \href{\hhb}{[2, p.~16]}. They were right. In work in preparation we show by a computer search that in every tiling of the plane by different squares that contains the squares $1,\dots,31$, the set $1,\dots,n$ is disconnected for some $n\le31$. That search is not yet checked in Lean.
+$1,2,\dots,n$ form a connected set for \emph{every} $n$? ``That seems unlikely,'' they wrote \href{\hhb}{[2, p.~16]}. They were right. In every tiling of the plane by squares with parallel sides and different integer side lengths that contains the squares $1,\dots,25$, the set $1,\dots,n$ is disconnected for some $n\le25$, even if contact at a corner counts as connected. This is proved in Lean in our paper~\cite{9}. In the other direction, there is a tiling with one square of each side in which $1,\dots,n$ is connected for every $n\le17$; this rests in part on a lemma of Henle and Henle.
 
 \textbf{The right exponent.} The smallest possible exponent in Theorem~4 is between $3/2$ and $37/24$. The number $37/24$ comes from the version of the filling lemma that has been checked, and we have no reason to think it is optimal.
 
@@ -482,19 +482,19 @@ theorem quarter_plane : ∃ x y : ℕ → ℕ, ∀ u v : ℕ,
     ∃! n, 1 ≤ n ∧ x n ≤ u ∧ u < x n + n ∧ y n ≤ v ∧ v < y n + n
 \end{verbatim}}
 \vspace{-3pt}
-The square of side $n$ sits at the point $(x_n,y_n)$, and every unit cell $(u,v)$ lies in exactly one square. The half-plane (\lean{half_plane}) and the plane with one extra square of any real side
+The square of side $n$ sits at the point $(x_n,y_n)$, and every unit cell $(u,v)$ lies in exactly one square. The half-plane (\lean{half_plane}) and the plane with one extra square of any real side $s>0$
 (\lean{plane_with_extra_square}) are stated in the same way. There is no \texttt{sorry}, and all statements depend only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 The new part has about $3\,100$ lines. It imports the Lean proof of~\cite{5}, whose cell lemma fills one rectangle and avoids given sides; Lemma~1 fills the rectangles one after another.
 
 \textbf{Where the formal proof differs.} Theorem~1 is proved twice in Lean: by the doubling proof of Section~1, with slightly larger constants, and by the construction of Section~3, which also gives the growth bound stated in \texttt{Check.lean}.
-The formal cells have sides between $N$ and $2N$, and the rationals in Theorem~2 are placed in a slightly different order.
+The formal cells have sides between $N$ and $2N$, and the rationals in Theorem~2 are placed in a slightly different order. In Lean, Theorem~2 also gives rational positions, and Lemma~2 does not assume that $F$ and $X$ are disjoint; only the sides outside $F$ then avoid $X$.
 
 \textbf{Further claims in Lean.} The half-plane with one square of each positive rational side (\lean{rational_half_plane}); that no exponent below $3/2$ works in Theorem~3 (\lean{theorem_3_exponent}); that the square of side $112$ can be tiled by $21$ different squares (\lean{duijvestijn}); and the tiling of Zwicker's surface (\lean{two_slit_planes}).
 
 \textbf{How the surface is modelled.} In Lean a point of the surface is a complex number $w$, and it lies above the point $w^2$ of the plane. Cut both planes along the negative real axis. The numbers $w$ with positive real part form one slit plane, and those with negative real part form the other. The two halves of the imaginary axis, without $0$, are the two seams where the cuts are glued, and $0$ is the common end of the cuts. So every point of the plane except $0$ has two points above it: one in each slit plane, or, on the cut, one on each seam. This paragraph explains why the model is the glued surface; Lean does not prove it.
 
 \textbf{Repository and checks.} The Lean files and this paper are at \href{https://github.com/Sinity/one-square-of-each-size}{github.com/Sinity/one-square-of-each-size}. We built all project files from a fresh clone with the
-prebuilt Mathlib, and Comparator accepted the fifteen statements in \texttt{Check.lean} with the Lean kernel, con-ron and NanoDa. This is our own check on one machine. Figure~2 is an exact tiling, also checked by a short program. Figures 1, 3 and 4 are plans.
+prebuilt Mathlib, on our own machine, and Lean's kernel accepted the proofs. The README lists further checks. Figure~2 is an exact tiling, also checked by a short program. Figures 1, 3 and 4 are plans.
 
 \textbf{Earlier work we could not read.} Emma Hartman's undergraduate thesis \emph{Tiling the half-plane with squares of integral sides} (Wheaton College, Massachusetts, 2014)~\cite{6} was not available to us. Its abstract reads: ``Describes an algorithm which tiles the half-plane using
 unique integral-sided squares and a compactness equation with which the algorithm can be compared to other methods of tiling the half-plane using unique squares.'' It does not say whether every integer is used. A paper from 2024
@@ -504,12 +504,13 @@ The page on this problem at squaring.net states: ``No solution to tiling the hal
 \references
 \bibentry{1}{Frederick V. Henle and James M. Henle. \href{https://www.squaring.net/sq/stp/stp.pdf}{\emph{Squaring the plane}}. Amer.\ Math.\ Monthly \textbf{115} (2008), 3--12. It reports Golomb's question from the Journal of Recreational Mathematics.}
 \bibentry{2}{Frederick V. Henle and James M. Henle. \href{https://www.squaring.net/sq/stp/113.pdf}{\emph{Squaring and not squaring one or more planes}}. Online J.\ Anal.\ Comb.\ \textbf{10} (2015). Page numbers refer to the linked version.}
-\bibentry{3}{Stuart Anderson. \href{http://www.squaring.net/sq/ss/spss/spss.html}{\emph{Simple perfect squared squares}}. squaring.net. The paper on the square of side 112 is A.\,J.\,W.~Duijvestijn, \emph{Simple perfect squared square of lowest order}, J.~Combin.\ Theory Ser.~B \textbf{25} (1978), 240--243.}
+\bibentry{3}{A.\,J.\,W.~Duijvestijn. \href{https://doi.org/10.1016/0095-8956(78)90041-2}{\emph{Simple perfect squared square of lowest order}}. J.~Combin.\ Theory Ser.~B \textbf{25} (1978), 240--243. See also Stuart Anderson, \href{http://www.squaring.net/sq/ss/spss/spss.html}{\emph{Simple perfect squared squares}}, squaring.net.}
 \bibentry{4}{A.\,M.~Berkoff, J.\,M.~Henle, A.\,E.~McDonough and A.\,P.~Wesolowski. \href{http://www.squaring.net/sq/stp/IJCGApaper.pdf}{\emph{Possibilities and impossibilities in square-tiling}}. Internat.\ J.\ Comput.\ Geom.\ Appl.\ \textbf{21} (2011), 545--558.}
 \bibentry{5}{Sinity. \href{https://github.com/Sinity/consecutive-squares}{\emph{Consecutive squares in disjoint rectangles}}. \href{https://hexagonmath.org/2612.05604}{Hexagon 2612.05604} (2026), with Lean proof.}
 \bibentry{6}{Emma Hartman. \href{https://web.archive.org/web/20211208030317/https://digitalrepository.wheatoncollege.edu/handle/11040/23889}{\emph{Tiling the half-plane with squares of integral sides}}. Honors thesis, Wheaton College (2014). Abstract only.}
 \bibentry{7}{B.~Sadeghi Bigham, M.~Davoodi Monfared, S.~Mazaheri and J.~Kheyrabadi. \href{https://doi.org/10.3390/math12071027}{\emph{Tiling rectangles and the plane using squares of integral sides}}. Mathematics \textbf{12} (2024), 1027.}
 \bibentry{8}{\href{https://www.squaring.net/sq/stp/stpI.html}{\emph{Squaring the plane I}}. squaring.net, undated. Read on 22 December 2026.}
+\bibentry{9}{Sinity. \href{https://github.com/Sinity/connected-squares}{\emph{The small squares cannot stay together}}. \href{https://hexagonmath.org/2612.06334}{Hexagon 2612.06334} (2026), with Lean proof.}
 
 \provenance{Sinity selected and directed this research project. Claude agents found the arguments in this paper, checked them, formalized them in Lean and wrote the text. The filling lemma rests on [5], where OpenAI Codex and Claude agents
 developed the mathematics and Codex agents wrote the Lean proof. No human mathematical review is claimed.}

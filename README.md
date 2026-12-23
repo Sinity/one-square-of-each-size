@@ -2,7 +2,7 @@
 
 [Paper (PDF)](paper/one-square-of-each-size.pdf) · [Statements: `Check.lean`](Check.lean) · [Statements without proofs: `Challenge.lean`](Challenge.lean) · [Provenance](formalization.yaml)
 
-[Hexagon 2612.06070](https://hexagonmath.org/2612.06070) · [Diderot](https://projectdiderot.com/papers/b304ffd3-6e22-4134-b378-3dfff1514df2) · [Palomar registry entry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000097&version=1). Version 2 of the paper: four further claims are now proved in Lean.
+[Hexagon 2612.06070](https://hexagonmath.org/2612.06070) · [Diderot](https://projectdiderot.com/papers/b304ffd3-6e22-4134-b378-3dfff1514df2) · [Palomar registry entry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000097&version=1). Version 3 of the paper cites the proof that the squares 1, …, *n* cannot be connected for every *n* ≤ 25; version 2 added four further claims proved in Lean.
 
 You have one square tile of side 1, one of side 2, one of side 3, and so on forever. Can you cover a quarter of the plane with them, using every tile, with no gaps and no overlaps?
 
