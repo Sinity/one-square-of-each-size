@@ -169,7 +169,7 @@
 \newcommand{\hhb}{https://www.squaring.net/sq/stp/113.pdf\#page=16}
 \DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
 \DeclareUnicodeCharacter{2227}{\ensuremath{\land}}
-\field{TILINGS}\shorttitle{One square of each size}\version{Version 6}\paperdate{23 December 2026}
+\field{TILINGS}\shorttitle{One square of each size}\version{Version 7}\paperdate{23 December 2026}
 \footlinks{\href{\hh}{A question of Henle and Henle}\slashsep\hyperref[sec:9]{What is verified}}
 \newcommand{\fl}[1]{\lfloor#1\rfloor}\newcommand{\cl}[1]{\lceil#1\rceil}
 \newcommand{\eps}{\varepsilon}
@@ -216,7 +216,7 @@ used once is gone. A lemma built on our earlier work does exactly this once the 
 
 \textbf{Also in this paper.} Small tiles can be chosen freely (Theorem~3), and the squares can be laid so that the first $n$ of them stay in a square of side at most a constant times $n^{37/24}$ (Theorem~4). The same tools answer four more questions.
 
-\entry{a}{Which unbounded regions with finitely many edges can be tiled in this way, after enlarging? Exactly those of which no end is a half-strip (Theorem~5).}
+\entry{a}{Which unbounded regions with finitely many horizontal and vertical edges can be tiled in this way, after enlarging? Exactly those of which no end is a half-strip (Theorem~5).}
 \entry{b}{Can one prescribe how often each side is used? Yes, almost without restriction \mbox{(Theorem~6)}.}
 \entry{c}{Can a torus, or the surface of a cube, be tiled by different squares so that the edges of tiles never line up to a line across it? Yes, for all large sizes and all surfaces glued from squares (Theorem~7).}
 \entry{d}{How small can a square be that is tiled by the squares $1,\dots,n$ and some larger ones? For large $n$ its area need only be slightly larger than $1^2+\dots+n^2$ (Theorem~8).}
@@ -992,11 +992,10 @@ Theorem 8&\lean{theorem_E}&M, Theorem 4\\
 \bottomrule
 \end{tabular}
 \end{center}
-This is version~6 of \emph{One square of each size}, \href{https://hexagonmath.org/2612.06070}{Hexagon 2612.06070}. It contains the paper \emph{More tilings by different squares}, \href{https://hexagonmath.org/2612.06348}{Hexagon 2612.06348}; the last column gives the numbers there, marked M.
+This is version~7 of \emph{One square of each size}, \href{https://hexagonmath.org/2612.06070}{Hexagon 2612.06070}. It contains the paper \emph{More tilings by different squares}, \href{https://hexagonmath.org/2612.06348}{Hexagon 2612.06348}; the last column gives the numbers there, marked M.
 
-\textbf{Earlier work.} Emma Hartman's undergraduate thesis \emph{Tiling the half-plane with squares of integral sides} (Wheaton College, Massachusetts, 2014)~\cite{6} was not available to us. Its abstract reads: ``Describes an algorithm which tiles the half-plane using
-unique integral-sided squares and a compactness equation with which the algorithm can be compared to other methods of tiling the half-plane using unique squares.'' It does not say whether every integer is used. A paper from 2024
-cites the thesis and still lists the half-plane among the questions raised by the problem~\cite{7}. We make no claim of priority over the thesis.
+\textbf{Earlier work.} Emma Hartman's undergraduate thesis (Wheaton College, Massachusetts, 2014)~\cite{6} tiles the half-plane by squares of different integer sides in two ways. One is a sequence of growing squares, similar to the Fibonacci numbers. The other starts from two squares and repeats a pattern of four moves; her Theorem~2.4 says for which ratios of the first two sides all squares are different. These tilings do not use every integer. A tiling with exactly one square of each side was her aim too, but this ``proved difficult to extend to the half-plane'', and the thesis leaves it open. A paper from 2024
+cites the thesis and still lists the half-plane among the questions raised by the problem~\cite{7}.
 The page on this problem at squaring.net states: ``No solution to tiling the half and quarter plane has been found using all the integral squares''~\cite{8}. The page is undated; its server gives November 2020 as the last change. We found no other work on the half-plane and the quarter-plane, but a search cannot prove that there is none. We know the result of~\cite{15} only from later papers, and \cite{12}, \cite{13} and~\cite{18} only from their abstracts.
 
 \references\setlength{\bibwidth}{2.1em}
@@ -1005,7 +1004,7 @@ The page on this problem at squaring.net states: ``No solution to tiling the hal
 \bibentry{3}{A.\,J.\,W.~Duijvestijn. \href{https://doi.org/10.1016/0095-8956(78)90041-2}{\emph{Simple perfect squared square of lowest order}}. J.~Combin.\ Theory Ser.~B \textbf{25} (1978), 240--243. See also Stuart Anderson, \href{http://www.squaring.net/sq/ss/spss/spss.html}{\emph{Simple perfect squared squares}}, squaring.net.}
 \bibentry{4}{A.\,M.~Berkoff, J.\,M.~Henle, A.\,E.~McDonough and A.\,P.~Wesolowski. \href{http://www.squaring.net/sq/stp/IJCGApaper.pdf}{\emph{Possibilities and impossibilities in square-tiling}}. Internat.\ J.\ Comput.\ Geom.\ Appl.\ \textbf{21} (2011), 545--558.}
 \bibentry{5}{Sinity. \href{https://github.com/Sinity/consecutive-squares}{\emph{Consecutive squares in disjoint rectangles}}. \href{https://hexagonmath.org/2612.05604}{Hexagon 2612.05604} (2026), with Lean proof.}
-\bibentry{6}{Emma Hartman. \href{https://web.archive.org/web/20211208030317/https://digitalrepository.wheatoncollege.edu/handle/11040/23889}{\emph{Tiling the half-plane with squares of integral sides}}. Honors thesis, Wheaton College (2014). Abstract only.}
+\bibentry{6}{Emma Hartman. \href{https://web.archive.org/web/20211208030317/https://digitalrepository.wheatoncollege.edu/handle/11040/23889}{\emph{Tiling the half-plane with squares of integral sides}}. Honors thesis, Wheaton College (2014).}
 \bibentry{7}{B.~Sadeghi Bigham, M.~Davoodi Monfared, S.~Mazaheri and J.~Kheyrabadi. \href{https://doi.org/10.3390/math12071027}{\emph{Tiling rectangles and the plane using squares of integral sides}}. Mathematics \textbf{12} (2024), 1027.}
 \bibentry{8}{\href{https://www.squaring.net/sq/stp/stpI.html}{\emph{Squaring the plane I}}. squaring.net, undated. Read on 22 December 2026.}
 \bibentry{9}{Sinity. \href{https://github.com/Sinity/connected-squares}{\emph{The small squares cannot stay together}}. Version~2, on GitHub (2026), with Lean proof; \href{https://hexagonmath.org/2612.06334}{Hexagon 2612.06334}.}

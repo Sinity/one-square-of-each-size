@@ -80,7 +80,7 @@ sources:
     type: other
     relationship: background
     id: "http://hdl.handle.net/11040/23889"
-    note: "Undergraduate thesis, 2014. Only the abstract was available; it does not say whether every integer is used. No priority over it is claimed."
+    note: "Undergraduate thesis, 2014. Tiles the half-plane by different integer squares that do not use every side; leaves the case of every side open."
 status:
   scope: >-
     The fifteen statements in comparator.json. Not covered: that the model of

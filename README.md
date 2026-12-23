@@ -1,8 +1,8 @@
 # One square of each size
 
-[Paper, version 6 (PDF)](paper/one-square-of-each-size.pdf) · [Statements: `Check.lean`](Check.lean) · [Statements without proofs: `Challenge.lean`](Challenge.lean) · [Provenance](formalization.yaml)
+[Paper, version 7 (PDF)](paper/one-square-of-each-size.pdf) · [Statements: `Check.lean`](Check.lean) · [Statements without proofs: `Challenge.lean`](Challenge.lean) · [Provenance](formalization.yaml)
 
-[Hexagon 2612.06070](https://hexagonmath.org/2612.06070) · [Diderot](https://projectdiderot.com/papers/f586c854-fabe-4c61-a08f-9fcd35ee8472) · [Palomar registry entry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000097&version=1). Version 6 of the paper has the title *One square of each size, and other tilings by different squares*. It contains the paper *More tilings by different squares*, whose Theorems 1 to 4 are now Theorems 5 to 8; their Lean proofs are in [more-square-tilings](https://github.com/Sinity/more-square-tilings). The theorems have not changed. Version 4 says that space cannot be filled with cubes of different integer sides, as Dawson proved in 1984; earlier versions treated this as open. Version 3 cites the proof that in no tiling of the plane by different squares are the squares 1, …, *n* connected for all *n* ≤ 25 at once; version 2 added four further claims proved in Lean.
+[Hexagon 2612.06070](https://hexagonmath.org/2612.06070) · [Diderot](https://projectdiderot.com/papers/f586c854-fabe-4c61-a08f-9fcd35ee8472) · [Palomar registry entry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000097&version=1). Since version 6 the paper has the title *One square of each size, and other tilings by different squares*. It contains the paper *More tilings by different squares*, whose Theorems 1 to 4 are now Theorems 5 to 8; their Lean proofs are in [more-square-tilings](https://github.com/Sinity/more-square-tilings). The theorems have not changed. Version 4 says that space cannot be filled with cubes of different integer sides, as Dawson proved in 1984; earlier versions treated this as open. Version 3 cites the proof that in no tiling of the plane by different squares are the squares 1, …, *n* connected for all *n* ≤ 25 at once; version 2 added four further claims proved in Lean.
 
 You have one square tile of side 1, one of side 2, one of side 3, and so on forever. Can you cover a quarter of the plane with them, using every tile, with no gaps and no overlaps?
 
@@ -62,7 +62,7 @@ The new part of the proof is in [`SquareTilings/`](SquareTilings/), about 3,100 
 
 ## Earlier work
 
-Emma Hartman's undergraduate thesis [*Tiling the half-plane with squares of integral sides*](https://web.archive.org/web/20211208030317/https://digitalrepository.wheatoncollege.edu/handle/11040/23889) (Wheaton College, Massachusetts, 2014) was not available to us. Its abstract does not say whether every integer is used. We make no claim of priority over it.
+Emma Hartman's undergraduate thesis [*Tiling the half-plane with squares of integral sides*](https://web.archive.org/web/20211208030317/https://digitalrepository.wheatoncollege.edu/handle/11040/23889) (Wheaton College, Massachusetts, 2014) tiles the half-plane by different squares in two ways that do not use every integer side. It leaves open whether one square of each side can be used.
 
 ## Related projects
 
