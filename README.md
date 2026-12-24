@@ -1,5 +1,7 @@
 # One square of each size
 
+**This repository has moved to [tilings](https://github.com/Sinity/tilings), folder [`papers/one-square-of-each-size`](https://github.com/Sinity/tilings/tree/main/papers/one-square-of-each-size), with its history.** New versions of the paper and of the Lean proofs appear only there. This repository stays readable but is no longer maintained.
+
 [Paper, version 8 (PDF)](paper/one-square-of-each-size.pdf) · [Statements: `Check.lean`](Check.lean) · [Statements without proofs: `Challenge.lean`](Challenge.lean) · [Provenance](formalization.yaml)
 
 [Hexagon 2612.06070](https://hexagonmath.org/2612.06070) · [Diderot](https://projectdiderot.com/papers/a293835b-d10b-4e04-bef6-1caeef0d5c74) · [Palomar registry entry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000097&version=1). Since version 6 the paper has the title *One square of each size, and other tilings by different squares*. It contains the paper *More tilings by different squares*, whose Theorems 1 to 4 are now Theorems 5 to 8; their Lean proofs are in [more-square-tilings](https://github.com/Sinity/more-square-tilings). Version 8 improves the bounds in Theorems 3, 4, 6 and 7 by a written proof that is not in Lean (see [below](#better-bounds-in-the-paper)). Version 4 says that space cannot be filled with cubes of different integer sides, as Dawson proved in 1984; earlier versions treated this as open. Version 3 cites the proof that in no tiling of the plane by different squares are the squares 1, …, *n* connected for all *n* ≤ 25 at once; version 2 added four further claims proved in Lean.
@@ -80,7 +82,7 @@ Emma Hartman's undergraduate thesis [*Tiling the half-plane with squares of inte
 ## Related projects
 
 - [More tilings by different squares](https://github.com/Sinity/more-square-tilings), the Lean proofs of Theorems 5 to 8 of the paper: unbounded regions, prescribed multiplicities, surfaces, and the squares 1, …, *n* in a small square.
-- [The small squares cannot stay together](https://github.com/Sinity/connected-squares): in no tiling of the plane by different squares are the squares 1, …, *n* connected for all *n* ≤ 25 at once; for all *n* ≤ 17 there is a tiling, with one square of each size. Both are proved in Lean, the first for squares with parallel sides.
+- [The small squares cannot stay together](https://github.com/Sinity/connected-squares): in no tiling of the plane by different squares are the squares 1, …, *n* connected for all *n* ≤ 19 at once; for all *n* ≤ 18 there is one.
 - [Every triangle twice](https://github.com/Sinity/triangle-tilings): the plane tiled by equilateral triangles of sides 1, 2, 3, …, each side exactly twice.
 - [Consecutive squares in disjoint rectangles](https://github.com/Sinity/consecutive-squares): for every large *n* the squares 1, …, *n* can be split into at least two groups, each of at least two squares that tile a rectangle.
 - [Odd tiles in a perfect squared square](https://github.com/Sinity/odd-tiles): if the sides have gcd 1, at least eight tiles are odd, and at least nine if the side of the square is odd.
